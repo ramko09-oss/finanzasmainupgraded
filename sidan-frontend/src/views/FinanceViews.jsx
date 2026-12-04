@@ -42,7 +42,7 @@ function Dashboard({ rows, fmt, month, setMonth }) {
   const all = calcMetrics(rows)
   const { metrics: now, previous: prior } = period(rows, month)
   const health = calcHealthStatus(now.totalIngresos, now.totalGastos)
-  return <DashboardLayout bindings={{ 'dashboard-month-selector': { value: month, onChange: e => setMonth(e.target.value) } }} content={{
+  return <DashboardLayout bindings={{ 'dashboard-month-selector': { 'aria-label': 'Mes del dashboard', value: month, onChange: e => setMonth(e.target.value) } }} content={{
     'dashboard-month-selector': monthOptions(rows),
     'dash-saldo': fmt(all.saldoTotal), 'dash-saldo-delta': delta(now.saldoTotal - prior.saldoTotal, fmt),
     'dash-ingresos': fmt(now.totalIngresos), 'dash-ingresos-delta': delta(now.totalIngresos - prior.totalIngresos, fmt),
@@ -80,8 +80,8 @@ function Registrar({ currency, refresh, notify }) {
   }
   return <RegistrarLayout bindings={{
     'form-transaction': { onSubmit: submit, 'aria-busy': busy },
-    'btn-type-ingreso': { onClick: () => setType('Ingreso'), className: `type-btn ${type === 'Ingreso' ? 'active' : ''}` },
-    'btn-type-gasto': { onClick: () => setType('Gasto'), className: `type-btn ${type === 'Gasto' ? 'active' : ''}` },
+    'btn-type-ingreso': { 'aria-pressed': type === 'Ingreso', onClick: () => setType('Ingreso'), className: `type-btn ${type === 'Ingreso' ? 'active' : ''}` },
+    'btn-type-gasto': { 'aria-pressed': type === 'Gasto', onClick: () => setType('Gasto'), className: `type-btn ${type === 'Gasto' ? 'active' : ''}` },
     'tx-tipo': { value: type, readOnly: true },
     'tx-fecha': { value: date, onChange: e => setDate(e.target.value) },
     'tx-categoria': { value: category, onChange: e => setCategory(e.target.value) },
@@ -126,7 +126,7 @@ const emptyFilters = { search: '', category: 'all', type: 'all', min: '', max: '
 function Analytics({ rows, fmt, currency, setCurrency }) {
   const [filters, setFilters] = useState(emptyFilters)
   const [month, setMonth] = useState(() => rows.length ? localDate(new Date(Math.max(...rows.map(row => row.fecha)))).slice(0, 7) : currentMonth())
-  const update = key => ({ value: filters[key], onChange: e => setFilters(old => ({ ...old, [key]: e.target.value })), 'aria-label': key })
+  const update = key => ({ value: filters[key], onChange: e => setFilters(old => ({ ...old, [key]: e.target.value })), 'aria-label': ({ search: 'Buscar por descripción', type: 'Tipo de movimiento', category: 'Categoría', min: 'Importe mínimo', max: 'Importe máximo', preset: 'Periodo' }[key] || key) })
   const effectiveMonth = filters.preset === 'current' ? currentMonth() : month
   const data = period(filterAnalytics(rows, filters, CURRENCIES[currency].rate), effectiveMonth)
   const label = key => new Date(`${key}-01T12:00:00`).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })
@@ -160,7 +160,7 @@ function Summary({ rows, fmt, month, setMonth }) {
   const total = metrics.totalIngresos + metrics.totalGastos
   const pct = value => total ? `${(value / total * 100).toFixed(1)}%` : '0%'
   return <SummaryLayout bindings={{
-    'resumen-month-selector': { value: month, onChange: e => setMonth(e.target.value) },
+    'resumen-month-selector': { 'aria-label': 'Mes del resumen', value: month, onChange: e => setMonth(e.target.value) },
     'resumen-savings-bar': { style: { width: `${Math.min(100, Math.max(0, health.savingsRate))}%` } },
     'resumen-health-pill': { className: `health-pill health-${health.color}` },
   }} content={{

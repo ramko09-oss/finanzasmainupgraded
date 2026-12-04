@@ -5,9 +5,9 @@ return (
 {content["view-analitica"] ?? <>
 <div className="view-header">
 <div >
-<h2 >
+<h1 >
 {"Analítica y Desglose de Gastos"}
-</h2>
+</h1>
 <p className="view-subtitle">
 {"Desglose comparativo por categorías y comportamiento de tus finanzas"}
 </p>
@@ -25,9 +25,9 @@ return (
 <div className="analitica-container-grid">
 <aside className="analitica-filters-sidebar">
 <div className="filters-sidebar-header">
-<h3 >
+<h2 >
 {"Analítica"}
-</h3>
+</h2>
 
 </div>
 <div className="filter-field-block">

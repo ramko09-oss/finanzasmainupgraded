@@ -3,13 +3,19 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import authRoutes from './routes/auth.js';
-import transactionRoutes from './routes/transactions.js';
+import { createAuthRouter } from './routes/auth.js';
+import db from './db.js';
+import { createAuthenticateToken } from './middleware/authMiddleware.js';
+import { createTransactionsRouter } from './routes/transactions.js';
 import { serveFrontend } from './frontend.js';
 
 dotenv.config();
 
 const app = express();
+const jwtSecret = process.env.JWT_SECRET || 'tu_secreto_super_seguro_cambiar_en_produccion';
+const authenticateToken = createAuthenticateToken(jwtSecret);
+const authRoutes = createAuthRouter({ db, authenticateToken, jwtSecret });
+const transactionRoutes = createTransactionsRouter({ db, authenticateToken });
 
 // Rutas a los directorios del proyecto
 const __filename = fileURLToPath(import.meta.url);
@@ -29,7 +35,7 @@ app.use('/api/transactions', transactionRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'API Finanzas corriendo', environment: process.env.NODE_ENV || 'development' });
+  res.json({ status: 'ok', commit: process.env.RENDER_GIT_COMMIT || null, message: 'API Finanzas corriendo', environment: process.env.NODE_ENV || 'development' });
 });
 
 serveFrontend(app, REACT_DIR);

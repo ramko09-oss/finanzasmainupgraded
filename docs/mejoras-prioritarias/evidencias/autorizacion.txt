@@ -1,0 +1,31 @@
+▶ Autorización y recuperación con rutas reales y base aislada
+  ✔ sin token (58.1265ms)
+  ✔ esquema Basic (5.5585ms)
+  ✔ token alterado (5.3185ms)
+  ✔ token vencido (3.6356ms)
+  ✔ firma ajena (3.3985ms)
+  ✔ identidad ausente (2.9368ms)
+  ✔ usuario A solo recibe movimientos de A (8.3238ms)
+  ✔ A no puede borrar un movimiento de B (4.1485ms)
+  ✔ rechaza importes y fechas inválidos antes de tocar la base (121.1995ms)
+Error obteniendo transacciones: Error: isolated unavailable database
+    at Object.execute (file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/tests/authorization.test.mjs:13:21)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/routes/transactions.js:15:37
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:280:10)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/middleware/authMiddleware.js:10:7
+  ✔ error de base no expone detalles y una petición posterior se recupera (14.8067ms)
+✔ Autorización y recuperación con rutas reales y base aislada (264.4951ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1254.3125

@@ -1,0 +1,36 @@
+[
+  {
+    "view": "acceso",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "view": "acceso",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "violations": []
+  },
+  {
+    "view": "registrar",
+    "violations": []
+  },
+  {
+    "view": "historial",
+    "violations": []
+  },
+  {
+    "view": "analitica",
+    "violations": []
+  },
+  {
+    "view": "resumen",
+    "violations": []
+  },
+  {
+    "view": "graficas",
+    "violations": []
+  }
+]

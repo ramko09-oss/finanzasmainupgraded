@@ -5,9 +5,9 @@ return (
 {content["view-resumen"] ?? <>
 <div className="view-header">
 <div >
-<h2 >
+<h1 >
 {"Resumen Mensual"}
-</h2>
+</h1>
 <p className="view-subtitle">
 {"Análisis detallado de distribución y balance del periodo"}
 </p>
@@ -56,9 +56,9 @@ return (
 </div>
 <div className="card diagnostic-card">
 <div className="card-header-simple">
-<h3 >
+<h2 >
 {"Diagnóstico Financiero"}
-</h3>
+</h2>
 <span id="resumen-health-pill" className="health-pill" {...bindings["resumen-health-pill"]}>
 {content["resumen-health-pill"] ?? <>
 {"--"}
@@ -111,9 +111,9 @@ return (
 <div className="resumen-right-col">
 <div className="card chart-donut-card">
 <div className="card-header-simple">
-<h3 >
+<h2 >
 {"Distribución de Gastos vs Ingresos"}
-</h3>
+</h2>
 </div>
 <div className="chart-container" style={{"position": "relative", "height": "280px"}}>
 <canvas id="chart-resumen-donut" {...bindings["chart-resumen-donut"]}>

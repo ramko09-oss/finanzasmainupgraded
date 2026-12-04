@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { auth, fetchAPI, getToken, normalizeTransactions } from '../api.js'
 
 export default function useFinanceSession() {
-  const [user, setUser] = useState(undefined)
+  const [user, setUser] = useState(() => getToken() ? undefined : null)
   const [rows, setRows] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)

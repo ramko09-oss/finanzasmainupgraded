@@ -1,22 +1,15 @@
 import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-export const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
-
-  if (!token) {
-    return res.status(401).json({ error: 'Acceso denegado. Token no proporcionado.' });
-  }
-
-  jwt.verify(token, process.env.JWT_SECRET || 'tu_secreto_super_seguro_cambiar_en_produccion', (err, user) => {
-    if (err) {
-      return res.status(403).json({ error: 'Token inválido o expirado.' });
+export function createAuthenticateToken(secret) {
+  return (req, res, next) => {
+    const match = /^Bearer ([^ ]+)$/i.exec(req.headers.authorization || '');
+    if (!match) return res.status(401).json({ error: 'Acceso denegado. Token no proporcionado.' });
+    try {
+      const user = jwt.verify(match[1], secret, { algorithms: ['HS256'] });
+      if (!Number.isSafeInteger(user.id) || user.id <= 0) throw new Error('Identificador inválido');
+      req.user = user;
+      next();
+    } catch {
+      res.status(403).json({ error: 'Token inválido o expirado.' });
     }
-    
-    req.user = user; // { id, email }
-    next();
-  });
-};
+  };
+}

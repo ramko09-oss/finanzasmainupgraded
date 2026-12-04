@@ -40,7 +40,7 @@
   --color-warning-bg: #fffbeb;
 
   /* Tipografía y Tamaños de Texto */
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-xs: 0.75rem;     /* 12px */
   --font-sm: 0.875rem;    /* 14px */
   --font-base: 1rem;      /* 16px */
@@ -179,7 +179,7 @@ h2 {
   gap: var(--space-xs);
 }
 
-h3 {
+h3, .view h2 {
   font-size: var(--font-xl);
   font-weight: 600;
   color: var(--primary-color);
@@ -285,7 +285,7 @@ p {
   overflow: hidden;
 }
 
-.user-info h3 {
+.user-info .user-greeting {
   font-size: var(--font-sm);
   font-weight: 700;
   color: var(--text-color);
@@ -585,7 +585,7 @@ p {
   box-shadow: var(--shadow-md);
 }
 
-.chart-card h3 {
+.chart-card h2 {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
@@ -1097,7 +1097,7 @@ input:focus, select:focus {
   flex-wrap: wrap;
 }
 
-.view-header h2 {
+.view-header h1 {
   font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -1137,7 +1137,7 @@ input:focus, select:focus {
 
 .resumen-metrics-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: var(--space-md);
 }
 
@@ -1150,7 +1150,7 @@ input:focus, select:focus {
   border-bottom: 1px solid var(--border-color);
 }
 
-.card-header-simple h3 {
+.card-header-simple h2 {
   font-size: var(--font-base);
   font-weight: 700;
   color: var(--text-color);
@@ -2045,7 +2045,7 @@ input:focus, select:focus {
   margin-bottom: 24px;
 }
 
-.auth-form-header h2 {
+.auth-form-header h1 {
   font-size: 1.85rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -2213,8 +2213,8 @@ input:focus, select:focus {
 }
 
 .auth-legal-notice {
-  font-size: 0.74rem;
-  color: var(--text-light);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
   text-align: center;
   margin-top: 26px;
   line-height: 1.5;
@@ -2965,7 +2965,7 @@ input:focus, select:focus {
   margin-bottom: 4px;
 }
 
-.filters-sidebar-header h3 {
+.filters-sidebar-header h2 {
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--text-color);

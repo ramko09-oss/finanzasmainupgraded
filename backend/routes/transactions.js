@@ -1,7 +1,6 @@
 import express from 'express';
-import db from '../db.js';
-import { authenticateToken } from '../middleware/authMiddleware.js';
 
+export function createTransactionsRouter({ db, authenticateToken, onChange = () => {} }) {
 const router = express.Router();
 
 // Todas las rutas de transacciones requieren autenticación
@@ -39,11 +38,17 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Tipo inválido (debe ser Ingreso o Gasto)' });
     }
 
+    const amount = Number(monto);
+    const validDate = typeof fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fecha) && !Number.isNaN(Date.parse(fecha)) && new Date(fecha).toISOString().slice(0,10) === fecha;
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 9999999999.99 || typeof descripcion !== 'string' || !descripcion.trim() || descripcion.length > 255 || !validDate) {
+      return res.status(400).json({ error: 'Revisa el importe positivo, la descripción y la fecha válida.' });
+    }
     const [result] = await db.execute(
       'INSERT INTO transacciones (usuario_id, tipo, monto, descripcion, fecha) VALUES (?, ?, ?, ?, ?)',
-      [userId, tipo, parseFloat(monto), descripcion, fecha]
+      [userId, tipo, amount, descripcion.trim(), fecha]
     );
 
+    onChange(userId);
     res.status(201).json({ 
       message: 'Transacción creada', 
       id: result.insertId 
@@ -58,7 +63,8 @@ router.post('/', async (req, res) => {
 router.delete('/:id', async (req, res) => {
   try {
     const userId = req.user.id;
-    const transactionId = req.params.id;
+    const transactionId = Number(req.params.id);
+    if (!Number.isSafeInteger(transactionId) || transactionId <= 0) return res.status(400).json({ error: 'Identificador inválido' });
 
     // Verificar que la transacción pertenezca al usuario antes de eliminar
     const [result] = await db.execute(
@@ -70,6 +76,7 @@ router.delete('/:id', async (req, res) => {
       return res.status(404).json({ error: 'Transacción no encontrada o no autorizada' });
     }
 
+    onChange(userId);
     res.json({ message: 'Transacción eliminada' });
   } catch (error) {
     console.error('Error eliminando transacción:', error);
@@ -77,4 +84,5 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-export default router;
+return router;
+}

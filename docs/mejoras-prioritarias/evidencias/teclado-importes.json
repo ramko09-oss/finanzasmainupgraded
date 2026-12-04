@@ -1,0 +1,289 @@
+[
+  {
+    "action": "Tab",
+    "target": ".skip-link",
+    "focusVisible": true
+  },
+  {
+    "action": "Tab",
+    "target": "#login-email",
+    "focusVisible": true
+  },
+  {
+    "action": "Tab",
+    "target": "#login-password",
+    "focusVisible": true
+  },
+  {
+    "action": "Tab",
+    "target": ".sidebar a[href=\"#registrar\"]",
+    "focusVisible": true
+  },
+  {
+    "action": "Tab",
+    "target": "#tx-monto",
+    "focusVisible": true
+  },
+  {
+    "action": "Tab",
+    "target": "#tx-desc",
+    "focusVisible": true
+  },
+  {
+    "action": "Formulario de transacción completo con Tab y Enter",
+    "result": "registrado"
+  },
+  {
+    "action": "Tab",
+    "target": "#historial-search",
+    "focusVisible": true
+  },
+  {
+    "action": "Filtro de texto con teclado",
+    "result": "filtrado y restaurado"
+  },
+  {
+    "view": "dashboard",
+    "width": 320,
+    "values": [
+      {
+        "text": "$8,765,432,259.87",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$10,000,000,149.99",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "3",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "resumen",
+    "width": 320,
+    "values": [
+      {
+        "text": "$10,000,000,149.99",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$8,765,432,259.87",
+        "width": 262,
+        "scrollWidth": 262,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "dashboard",
+    "width": 390,
+    "values": [
+      {
+        "text": "$8,765,432,259.87",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$10,000,000,149.99",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "3",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "resumen",
+    "width": 390,
+    "values": [
+      {
+        "text": "$10,000,000,149.99",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$8,765,432,259.87",
+        "width": 332,
+        "scrollWidth": 332,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "dashboard",
+    "width": 768,
+    "values": [
+      {
+        "text": "$8,765,432,259.87",
+        "width": 336,
+        "scrollWidth": 336,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$10,000,000,149.99",
+        "width": 336,
+        "scrollWidth": 336,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 336,
+        "scrollWidth": 336,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "3",
+        "width": 336,
+        "scrollWidth": 336,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "resumen",
+    "width": 768,
+    "values": [
+      {
+        "text": "$10,000,000,149.99",
+        "width": 209,
+        "scrollWidth": 209,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 209,
+        "scrollWidth": 209,
+        "height": 25,
+        "scrollHeight": 25
+      },
+      {
+        "text": "$8,765,432,259.87",
+        "width": 209,
+        "scrollWidth": 209,
+        "height": 25,
+        "scrollHeight": 25
+      }
+    ]
+  },
+  {
+    "view": "dashboard",
+    "width": 1440,
+    "values": [
+      {
+        "text": "$8,765,432,259.87",
+        "width": 203,
+        "scrollWidth": 203,
+        "height": 75,
+        "scrollHeight": 75
+      },
+      {
+        "text": "$10,000,000,149.99",
+        "width": 203,
+        "scrollWidth": 203,
+        "height": 75,
+        "scrollHeight": 75
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 203,
+        "scrollWidth": 203,
+        "height": 75,
+        "scrollHeight": 75
+      },
+      {
+        "text": "3",
+        "width": 203,
+        "scrollWidth": 203,
+        "height": 38,
+        "scrollHeight": 38
+      }
+    ]
+  },
+  {
+    "view": "resumen",
+    "width": 1440,
+    "values": [
+      {
+        "text": "$10,000,000,149.99",
+        "width": 234,
+        "scrollWidth": 234,
+        "height": 75,
+        "scrollHeight": 75
+      },
+      {
+        "text": "$1,234,567,890.12",
+        "width": 234,
+        "scrollWidth": 234,
+        "height": 75,
+        "scrollHeight": 75
+      },
+      {
+        "text": "$8,765,432,259.87",
+        "width": 234,
+        "scrollWidth": 234,
+        "height": 75,
+        "scrollHeight": 75
+      }
+    ]
+  }
+]

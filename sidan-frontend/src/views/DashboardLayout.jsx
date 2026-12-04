@@ -6,9 +6,9 @@ return (
 {content["view-dashboard"] ?? <>
 <div className="view-header">
 <div >
-<h2 >
+<h1 >
 {"Dashboard Principal"}
-</h2>
+</h1>
 <p className="view-subtitle">
 {"Resumen global y métricas clave de tus finanzas"}
 </p>
@@ -53,9 +53,9 @@ return (
 </div>
 <div className="dashboard-grid">
 <div className="chart-card">
-<h3 >
+<h2 >
 {"Evolución del Saldo"}
-</h3>
+</h2>
 <div className="chart-container" style={{"position": "relative", "height": "290px"}}>
 <canvas id="chart-evolution" {...bindings["chart-evolution"]}>
 {content["chart-evolution"] ?? <>
@@ -65,9 +65,9 @@ return (
 </div>
 </div>
 <div className="chart-card donut-card">
-<h3 >
+<h2 >
 {"Distribución del Mes"}
-</h3>
+</h2>
 <div className="chart-container" style={{"position": "relative", "height": "290px"}}>
 <canvas id="chart-donut" {...bindings["chart-donut"]}>
 {content["chart-donut"] ?? <>
@@ -78,9 +78,9 @@ return (
 </div>
 </div>
 <div className="chart-card">
-<h3 >
+<h2 >
 {"Análisis Financiero"}
-</h3>
+</h2>
 <div id="analysis-content" className="analysis-card" {...bindings["analysis-content"]}>
 {content["analysis-content"] ?? <>
 

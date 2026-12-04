@@ -5,9 +5,9 @@ return (
 {content["view-registrar"] ?? <>
 <div className="view-header">
 <div >
-<h2 >
+<h1 >
 {"Registrar Transacción"}
-</h2>
+</h1>
 <p className="view-subtitle">
 {"Añade un ingreso o gasto a tu registro contable"}
 </p>

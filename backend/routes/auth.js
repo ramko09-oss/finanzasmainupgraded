@@ -1,21 +1,20 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import db from '../db.js';
-import { authenticateToken } from '../middleware/authMiddleware.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
+export function createAuthRouter({ db, authenticateToken, jwtSecret, onChange = () => {} }) {
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'tu_secreto_super_seguro_cambiar_en_produccion';
+const JWT_SECRET = jwtSecret;
 
 // ─── Registro de Usuario ───────────────────────────────────────────────────
 router.post('/register', async (req, res) => {
   try {
     const { email, password, username } = req.body;
 
-    if (!email || !password || !username) {
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || typeof username !== 'string' || !username.trim()) {
       return res.status(400).json({ error: 'Todos los campos son obligatorios' });
     }
 
@@ -58,7 +57,7 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
       return res.status(400).json({ error: 'Email y contraseña son obligatorios' });
     }
 
@@ -120,4 +119,5 @@ router.get('/me', authenticateToken, async (req, res) => {
   }
 });
 
-export default router;
+return router;
+}

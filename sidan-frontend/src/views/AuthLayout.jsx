@@ -1,42 +1,42 @@
 // Estructura visual original; React controla datos, eventos y navegación.
-export default function AuthLayout({ activeForm = 'form-login', bindings = {}, content = {}, tabs = {}, dots = [] }) {
+export default function AuthLayout({ activeForm = 'form-login', activeSlide = 0, bindings = {}, content = {}, tabs = {}, dots = [] }) {
 return (
-<div id="view-auth" className="view view-active auth-split-layout" {...bindings["view-auth"]}>
+<main id="view-auth" tabIndex={-1} aria-labelledby="auth-title-text" className="view view-active auth-split-layout" {...bindings["view-auth"]}>
 {content["view-auth"] ?? <>
 <div className="auth-hero-panel">
 <div className="auth-carousel" id="auth-carousel" {...bindings["auth-carousel"]}>
 {content["auth-carousel"] ?? <>
 <div className="carousel-track" id="carousel-track" {...bindings["carousel-track"]}>
 {content["carousel-track"] ?? <>
-<div className="carousel-slide">
-<div className="carousel-slide-bg" style={{"backgroundImage": "url('img/slide-1-bienvenido.jpg')"}}>
+<div className="carousel-slide" aria-hidden={activeSlide !== 0}>
+<div className="carousel-slide-bg" style={{"backgroundImage": "url('/img/slide-1-bienvenido.webp')"}}>
 
 </div>
-<img src="img/slide-1-bienvenido.jpg" alt="Bienvenido a SIDAN" className="carousel-img" draggable="false" />
+<img src="/img/slide-1-bienvenido.webp" alt="Bienvenido a SIDAN" className="carousel-img" width="1024" height="1536" draggable="false" fetchPriority="high" />
 </div>
-<div className="carousel-slide">
-<div className="carousel-slide-bg" style={{"backgroundImage": "url('img/slide-2-desorden.jpg')"}}>
+<div className="carousel-slide" aria-hidden={activeSlide !== 1}>
+<div className="carousel-slide-bg" style={{"backgroundImage": "url('/img/slide-2-desorden.webp')"}}>
 
 </div>
-<img src="img/slide-2-desorden.jpg" alt="¿Tus finanzas son un desorden?" className="carousel-img" draggable="false" />
+<img src="/img/slide-2-desorden.webp" alt="¿Tus finanzas son un desorden?" className="carousel-img" width="1024" height="1536" draggable="false" loading="lazy" />
 </div>
-<div className="carousel-slide">
-<div className="carousel-slide-bg" style={{"backgroundImage": "url('img/slide-3-simplifica.jpg')"}}>
+<div className="carousel-slide" aria-hidden={activeSlide !== 2}>
+<div className="carousel-slide-bg" style={{"backgroundImage": "url('/img/slide-3-simplifica.webp')"}}>
 
 </div>
-<img src="img/slide-3-simplifica.jpg" alt="SIDAN simplifica. Todo en un solo lugar" className="carousel-img" draggable="false" />
+<img src="/img/slide-3-simplifica.webp" alt="SIDAN simplifica. Todo en un solo lugar" className="carousel-img" width="1024" height="1536" draggable="false" loading="lazy" />
 </div>
-<div className="carousel-slide">
-<div className="carousel-slide-bg" style={{"backgroundImage": "url('img/slide-4-crecimiento.jpg')"}}>
+<div className="carousel-slide" aria-hidden={activeSlide !== 3}>
+<div className="carousel-slide-bg" style={{"backgroundImage": "url('/img/slide-4-crecimiento.webp')"}}>
 
 </div>
-<img src="img/slide-4-crecimiento.jpg" alt="Mira cómo tus números crecen y SIDAN" className="carousel-img" draggable="false" />
+<img src="/img/slide-4-crecimiento.webp" alt="Mira cómo tus números crecen y SIDAN" className="carousel-img" width="1024" height="1536" draggable="false" loading="lazy" />
 </div>
-<div className="carousel-slide">
-<div className="carousel-slide-bg" style={{"backgroundImage": "url('img/slide-5-conectalo.jpg')"}}>
+<div className="carousel-slide" aria-hidden={activeSlide !== 4}>
+<div className="carousel-slide-bg" style={{"backgroundImage": "url('/img/slide-5-conectalo.webp')"}}>
 
 </div>
-<img src="img/slide-5-conectalo.jpg" alt="¡Conéctalo ya y empieza a crecer!" className="carousel-img" draggable="false" />
+<img src="/img/slide-5-conectalo.webp" alt="¡Conéctalo ya y empieza a crecer!" className="carousel-img" width="1024" height="1536" draggable="false" loading="lazy" />
 </div>
 </>}
 </div>
@@ -58,6 +58,7 @@ return (
 </svg>
 </>}
 </button>
+<button type="button" className="carousel-pause" {...bindings["carousel-pause"]}>{content["carousel-pause"]}</button>
 <div className="carousel-dots" id="carousel-dots" {...bindings["carousel-dots"]}>
 {content["carousel-dots"] ?? <>
 <button type="button" className="carousel-dot active" data-slide="0" aria-label="Slide 1" {...dots[0]}>
@@ -96,14 +97,14 @@ return (
 </div>
 <div className="auth-form-box">
 <div className="auth-mobile-banner">
-<img src="img/sidan-logo.png" alt="SIDAN" className="sidaa-banner-image-mobile" />
+<img src="/img/sidan-logo-mobile.webp" srcSet="/img/sidan-logo-mobile.webp 512w, /img/sidan-logo-mobile-large.webp 768w" sizes="(max-width: 600px) 86vw, 400px" width="512" height="286" alt="SIDAN" className="sidaa-banner-image-mobile" fetchPriority="high" />
 </div>
 <div className="auth-form-header">
-<h2 id="auth-title-text" {...bindings["auth-title-text"]}>
+<h1 id="auth-title-text" {...bindings["auth-title-text"]}>
 {content["auth-title-text"] ?? <>
 {"Iniciar sesión"}
 </>}
-</h2>
+</h1>
 <p className="auth-subtitle-text">
 {content.subtitle}
 </p>
@@ -175,6 +176,6 @@ return (
 </div>
 </div>
 </>}
-</div>
+</main>
 )
 }

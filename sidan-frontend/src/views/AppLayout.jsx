@@ -59,11 +59,11 @@ return (
 </>}
 </div>
 <div className="user-info">
-<h3 id="user-greeting" {...bindings["user-greeting"]}>
+<p className="user-greeting" id="user-greeting" {...bindings["user-greeting"]}>
 {content["user-greeting"] ?? <>
 {"Hola 👋"}
 </>}
-</h3>
+</p>
 <span className="user-status-pill">
 {"● En línea"}
 </span>
@@ -273,7 +273,7 @@ return (
 </button>
 </div>
 </aside>
-<main className="main-content">
+<main id="contenido-principal" tabIndex={-1} className="main-content">
 <header className="main-topbar">
 <div className="topbar-left-area">
 <div className="topbar-breadcrumb">

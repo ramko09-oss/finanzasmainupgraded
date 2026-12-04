@@ -32,7 +32,7 @@ export default function App() {
   useDocumentTitle(`${destinations[view]} · ${session.rows.length} movimientos | SIDAA Finanzas`, Boolean(session.user) && view !== 'directorio')
   const toastTimer = useRef(null)
   useEffect(() => {
-    const route = () => { setView(getRoute()); setSearch(''); setSearchOpen(false) }
+    const route = () => { setView(getRoute()); setTimeout(() => document.querySelector('main')?.focus(), 0); setSearch(''); setSearchOpen(false) }
     const resetSearch = () => { setHistorySearch(''); setSearch(''); setSearchOpen(false) }
     const storage = e => { if (!e.key || ['finanzas_jwt', 'finanzas_user'].includes(e.key)) resetSearch() }
     window.addEventListener('hashchange', route)
@@ -64,14 +64,15 @@ export default function App() {
     if (e.key === 'Enter') { e.preventDefault(); choose(suggestions[searchIndex] || suggestions[0]) }
   }
   return <>
+    <a className="skip-link" href={session.user ? "#contenido-principal" : "#view-auth"} onClick={event => { event.preventDefault(); document.querySelector("main")?.focus() }}>Saltar al contenido principal</a>
     <div id="toast-container" aria-live="polite">{toast && <div className={`toast ${toast.type}`}>{toast.message}</div>}</div>
-    {session.user === undefined ? <div className="session-loading card" role="status">{session.error || 'Comprobando sesión…'}{session.error && <button className="btn btn-primary" onClick={session.verify}>Reintentar</button>}</div> : !session.user ? view === 'directorio' ? <main className="public-directory"><img className="sidebar-brand-logo" src="/img/sidaa-logo.png" alt="SIDAA Finanzas" /><DirectoryView width={width} height={height} /></main> : <Auth toggleTheme={toggleTheme} notify={notify} /> :
+    {session.user === undefined ? <div className="session-loading card" role="status">{session.error || 'Comprobando sesión…'}{session.error && <button className="btn btn-primary" onClick={session.verify}>Reintentar</button>}</div> : !session.user ? view === 'directorio' ? <main id="contenido-principal" tabIndex={-1} className="public-directory"><img className="sidebar-brand-logo" src="/img/sidaa-logo.png" alt="SIDAA Finanzas" /><DirectoryView width={width} height={height} /></main> : <Auth toggleTheme={toggleTheme} notify={notify} /> :
       <AppLayout view={view} bindings={{
         'app-container': { className: width < 768 ? 'layout-compact' : 'layout-wide' },
-        'currency-selector': { value: currency, onChange: e => setCurrency(e.target.value) },
+        'currency-selector': { 'aria-label': 'Moneda de visualización', value: currency, onChange: e => setCurrency(e.target.value) },
         'theme-toggle-sidebar': { onClick: toggleTheme }, 'theme-toggle-mobile': { onClick: toggleTheme },
         'btn-logout': { onClick: session.logout }, 'btn-logout-mobile': { onClick: session.logout },
-        'topbar-global-search': { value: search, onFocus: () => setSearchOpen(true), onChange: e => { setSearch(e.target.value); setSearchIndex(0); setSearchOpen(true) }, onKeyDown: searchKeys, 'aria-expanded': searchOpen, 'aria-controls': 'topbar-search-dropdown' },
+        'topbar-global-search': { role: 'combobox', 'aria-autocomplete': 'list', value: search, onFocus: () => setSearchOpen(true), onChange: e => { setSearch(e.target.value); setSearchIndex(0); setSearchOpen(true) }, onKeyDown: searchKeys, 'aria-expanded': searchOpen, 'aria-controls': 'topbar-search-dropdown' },
         'topbar-search-container': { onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false) } },
         'topbar-search-dropdown': { className: `topbar-search-dropdown ${searchOpen ? '' : 'hidden'}` },
       }} content={{

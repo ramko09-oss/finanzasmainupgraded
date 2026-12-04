@@ -9,6 +9,7 @@ let rows = [
   { id: 2, tipo: 'Gasto', monto: '250.00', descripcion: 'Gasto de prueba', fecha: '2026-10-02' },
 ];
 app.use(express.json());
+app.post('/test/rows', (req, res) => { rows = req.body; res.json({ count: rows.length }); });
 app.get('/test/:mode', (req, res) => { mode = req.params.mode; res.json({ mode }); });
 app.post('/api/auth/login', (req, res) => { mode = 'normal'; res.json({ token: 'local-test-only', user: { id: 1, username: 'Usuario de prueba' } }); });
 app.get('/api/auth/me', (req, res) => {

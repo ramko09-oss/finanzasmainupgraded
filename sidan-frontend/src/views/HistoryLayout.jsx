@@ -5,9 +5,9 @@ return (
 {content["view-historial"] ?? <>
 <div className="view-header">
 <div >
-<h2 >
+<h1 >
 {"Historial de Transacciones"}
-</h2>
+</h1>
 <p className="view-subtitle">
 {"Consulta, filtra y administra todas tus operaciones registradas"}
 </p>
