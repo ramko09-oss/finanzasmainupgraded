@@ -69,3 +69,9 @@ body { display:flow-root; }
 .notification-panel summary { cursor:pointer; font-weight:600; }
 .notification-panel article { border-top:1px solid var(--border-color); padding:16px 0; }
 .notification-panel time { display:block; font-size:.8rem; color:var(--text-muted); }
+
+.remote-catalog { margin-top:32px; }
+.remote-catalog > p { margin:12px 0 20px; }
+.remote-catalog a { text-decoration:underline; }
+.catalog-results { min-height:380px; }
+.catalog-pagination { display:flex; gap:16px; align-items:center; justify-content:center; margin:24px 0; }

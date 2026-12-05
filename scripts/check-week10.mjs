@@ -1,6 +1,6 @@
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
-const out='docs/semana-10/evidencias';await fs.mkdir(out,{recursive:true});
+const out=process.env.EVIDENCE_DIR||'docs/semana-10/evidencias';await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});const context=await browser.newContext({viewport:{width:1366,height:900},recordVideo:{dir:out}});
 const pages=await Promise.all([context.newPage(),context.newPage()]);
 try {

@@ -27,6 +27,4 @@ function readPreference(key, fallback, valid) {
 }
 
 const validCurrency = value => Object.hasOwn(CURRENCIES, value)
-const validTheme = value => value === 'light' || value === 'dark'
 export const useCurrency = () => usePreference('finanzas_currency', 'USD', validCurrency)
-export const useTheme = () => usePreference('finanzas_theme', window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', validTheme)

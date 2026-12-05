@@ -1,4 +1,4 @@
-import { useThemeContext } from './context/ThemeContext'
+import { useAppStore } from './store/appStore'
 import LiveNotificationFeed from './components/LiveNotificationFeed'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './styles.css'
@@ -22,9 +22,10 @@ const fold = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 const getRoute = () => Object.hasOwn(destinations, window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'dashboard'
 export default function App() {
   const session = useFinanceSession()
+  useEffect(() => { useAppStore.getState().setUser(session.user ? { id: session.user.id, username: session.user.username } : null) }, [session.user])
   const [view, setView] = useState(getRoute)
   const [currency, setCurrency] = useCurrency()
-  const { theme } = useThemeContext()
+  const theme = useAppStore(state => state.theme)
   const [search, setSearch] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchIndex, setSearchIndex] = useState(0)

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNotifications } from '../context/NotificationContext';
+import { useAppStore } from '../store/appStore';
 import { isNotificationEvent } from '../types/notification';
 import { getToken } from '../api.js';
 type ConnectionState='conectando'|'conectado'|'reconectando'|'desconectado';
 export function useExperienceSocket(userId:number) {
-  const {addNotification,clearNotifications}=useNotifications();
+  const addNotification=useAppStore(s=>s.addNotification);const clearNotifications=useAppStore(s=>s.clearNotifications);
   const [status,setStatus]=useState<ConnectionState>('conectando');
   const [latest,setLatest]=useState('');
   useEffect(()=>{

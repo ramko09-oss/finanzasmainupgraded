@@ -1,3 +1,4 @@
+import RemoteCatalog from '../features/catalog/RemoteCatalog';
 import { useState } from 'react';
 import type { Experience } from '../types/experience';
 import { useFavorites } from '../hooks/useFavorites';
@@ -15,6 +16,7 @@ export default function CatalogView() {
   return <section className="view view-active catalog-view">
     <div className="view-header"><div><h1>Herramientas financieras</h1><p>Elige cómo revisar y organizar tus finanzas.</p></div></div>
     <div className="experience-grid">{experiences.map(item => <ExperienceCard key={item.id} item={item} favorite={isFavorite(item.id)} onToggleFavorite={toggleFavorite} onSelect={setSelected} />)}</div>
+    <RemoteCatalog />
     {item && <DetailDialog title={item.title} onClose={() => setSelected(null)}><p>{item.description}</p><a className="btn btn-primary" href={item.href}>Abrir herramienta</a></DetailDialog>}
   </section>;
 }

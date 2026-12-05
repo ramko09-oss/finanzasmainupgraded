@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
-const out='docs/semana-09/evidencias'; await fs.mkdir(out,{recursive:true});
+const out=process.env.EVIDENCE_DIR||'docs/semana-09/evidencias'; await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});
 const context=await browser.newContext({viewport:{width:1366,height:900},recordVideo:{dir:out,size:{width:1366,height:900}}});
 const page=await context.newPage(); const results=[];

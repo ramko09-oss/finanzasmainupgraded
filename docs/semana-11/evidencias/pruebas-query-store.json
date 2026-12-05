@@ -1,0 +1,25 @@
+{
+  "fecha": "2026-12-04",
+  "source": "API real JSONPlaceholder; únicamente el escenario 503 es inyectado",
+  "requests": [
+    "https://jsonplaceholder.typicode.com/posts?_page=1&_limit=6",
+    "https://jsonplaceholder.typicode.com/posts?_page=2&_limit=6",
+    "https://jsonplaceholder.typicode.com/posts?_page=1&_limit=6",
+    "https://jsonplaceholder.typicode.com/posts?_page=1&_limit=6",
+    "https://jsonplaceholder.typicode.com/posts?_page=1&_limit=6",
+    "https://jsonplaceholder.typicode.com/posts?_page=1&_limit=6"
+  ],
+  "cache": {
+    "beforeReturn": 2,
+    "afterReturn": 2
+  },
+  "persisted": {
+    "state": {
+      "theme": "dark"
+    },
+    "version": 1
+  },
+  "persistence": true,
+  "broadcastChannel": true,
+  "recovery": true
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-04",
+  "twoClients": true,
+  "counter": true,
+  "panel": true,
+  "read": true,
+  "clear": true,
+  "scope": "API y WebSocket aislados. Dos pestañas de la misma cuenta."
+}
