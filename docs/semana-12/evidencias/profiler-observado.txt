@@ -1,0 +1,64 @@
+SIDAA Finanzas · Inspección local con React DevTools
+8.0.0-1d34f91dfd
+Components
+Profiler
+Suspense
+Flamegraph
+Ranked
+ / 2
+HeadManagerContext.Provider
+Root
+ServerRoot
+Context.Provider
+AppRouter
+RootErrorBoundary
+ErrorBoundary
+ErrorBoundaryHandler
+Router
+PathParamsContext.Provider
+PathnameContext.Provider
+SearchParamsContext.Provider
+GlobalLayoutRouterContext.Provider
+AppRouterContext.Provider
+LayoutRouterContext.Provider
+HotReload
+AppDevOverlayErrorBoundary
+DevRootHTTPAccessFallbackBoundary
+HTTPAccessFallbackBoundary
+HTTPAccessFallbackErrorBoundary
+RedirectBoundary
+RedirectErrorBoundary
+__next_root_layout_boundary__
+Head key="/__PAGE__"
+SegmentViewNode key="layout"
+Fragment key="h"
+Fragment key="c"
+Providers
+QueryClientProvider
+Context.Provider
+OuterLayoutRouter
+SegmentStateProvider key="__PAGE__"
+Context.Provider key="0"
+TemplateContext.Provider key="__PAGE__"
+RenderFromTemplateContext
+ScrollAndFocusHandler
+InnerScrollAndFocusHandler
+ErrorBoundary
+LoadingBoundary
+HTTPAccessFallbackBoundary
+HTTPAccessFallbackErrorBoundary
+RedirectBoundary
+RedirectErrorBoundary
+InnerLayoutRouter
+LayoutRouterContext.Provider
+Fragment key="c"
+SegmentViewNode key="c-page"
+Commit information
+Priority: Immediate
+Committed at: 0s
+Render duration: 0.5ms
+What caused this update?
+FavoriteButton
+Next.js en desarrollo · localhost:3004
+Components y Profiler inspeccionan la aplicación real del iframe.
+Las mediciones Lighthouse usan el build de producción en :3000.

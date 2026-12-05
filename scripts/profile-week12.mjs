@@ -21,8 +21,6 @@ try{
   await frame.getByRole('button',{name:'Quitar de favoritos',exact:true}).click({force:true});console.log('Favorito desactivado');
   await record.click({force:true});await page.waitForTimeout(800);
   const text=await page.locator('body').innerText();await fs.writeFile(out+'/profiler-observado.txt',text);await page.screenshot({path:out+'/devtools-profiler.png'});
-  const exportButton=page.getByRole('button',{name:/export/i});console.log('Botones de exportación',await exportButton.count());
-  await fs.writeFile(out+'/profiler-controles.json',JSON.stringify(await page.locator('button').evaluateAll(bs=>bs.map(b=>({text:b.textContent,title:b.title,aria:b.getAttribute('aria-label'),test:b.getAttribute('data-testname'),disabled:b.disabled}))),null,2));
   console.log(text.slice(-4000));
 }catch(error){await page.screenshot({path:out+'/inspeccion-diagnostico.png'});console.error(error);process.exitCode=1;}
 finally{await context.close();await browser.close();}

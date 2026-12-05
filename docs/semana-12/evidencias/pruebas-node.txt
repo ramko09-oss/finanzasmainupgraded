@@ -1,0 +1,55 @@
+
+> finanzas-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+▶ Autorización y recuperación con rutas reales y base aislada
+  ✔ sin token (58.7973ms)
+  ✔ esquema Basic (6.641ms)
+  ✔ token alterado (7.264ms)
+  ✔ token vencido (5.2972ms)
+  ✔ firma ajena (5.2139ms)
+  ✔ identidad ausente (4.1434ms)
+  ✔ usuario A solo recibe movimientos de A (9.7344ms)
+  ✔ A no puede borrar un movimiento de B (5.9117ms)
+  ✔ rechaza importes y fechas inválidos antes de tocar la base (43.5397ms)
+Error obteniendo transacciones: Error: isolated unavailable database
+    at Object.execute (file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/tests/authorization.test.mjs:13:21)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/routes/transactions.js:15:37
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:280:10)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/middleware/authMiddleware.js:10:7
+  ✔ error de base no expone detalles y una petición posterior se recupera (22.8189ms)
+✔ Autorización y recuperación con rutas reales y base aislada (208.8602ms)
+✔ Timer limpia cada intervalo de StrictMode y comienza desde cero al volver a montarse (815.7303ms)
+✔ resize sincroniza el estado y elimina el mismo listener al desmontarse (37.7739ms)
+✔ el título responde a sus dependencias y restaura el documento al desmontarse (7.3526ms)
+✔ UserList muestra carga, datos externos y aborta las peticiones de sus montajes (12.7256ms)
+✔ UserList presenta errores HTTP y no actualiza una vista desmontada con una respuesta tardía (18.5267ms)
+✔ UserList termina una espera excesiva y limpia el plazo al desmontarse (7.0991ms)
+✔ la comparación de enero usa diciembre del año anterior y conserva el saldo acumulado (1.7493ms)
+✔ la búsqueda del historial combina tipo, concepto y fecha sin modificar los registros (28.4378ms)
+✔ los filtros analíticos comparan importes en la moneda seleccionada e interpretan categorías existentes (0.793ms)
+✔ Express sirve React desde la raíz y los enlaces antiguos redirigen sin crear otra interfaz (181.6703ms)
+✔ WebSocket: dos clientes, salas separadas, validación y limpieza (142.9409ms)
+✔ WebSocket producción: identidad decide sala y bloquea publicación arbitraria (59.8459ms)
+✔ API de About: dato real tipado y recuperación ante HTTP, JSON y red (560.2714ms)
+✔ el acceso conserva las sesiones temporales y recordadas sin mezclar almacenamientos (44.1494ms)
+✔ los nuevos movimientos conservan su fecha y se almacenan en USD desde la moneda elegida (1.2332ms)
+✔ un token expirado limpia ambas sesiones y permite a React mostrar su acceso sin cambiar la ruta (1.6119ms)
+✔ un error transitorio conserva la sesión y se propaga con su estado HTTP (1.0949ms)
+✔ las fechas del primer día permanecen en el mes correcto y los importes usan los cálculos originales (28.3221ms)
+WebSocket server error: Port 24678 is already in use
+✔ Zustand deduplica, deriva lecturas y no persiste usuario ni avisos (405.0928ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3688.5633
