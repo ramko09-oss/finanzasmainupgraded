@@ -1,3 +1,4 @@
+'use client';
 import { useAppStore } from '../store/appStore';
 export default function ThemeButton({compact=false}:{compact?:boolean}) {
   const theme=useAppStore(s=>s.theme);const setTheme=useAppStore(s=>s.setTheme);const toggleTheme=()=>setTheme(theme==='dark'?'light':'dark');

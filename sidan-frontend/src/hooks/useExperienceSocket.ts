@@ -9,12 +9,12 @@ export function useExperienceSocket(userId:number) {
   const [latest,setLatest]=useState('');
   useEffect(()=>{
     let socket:WebSocket;let disposed=false;let retry:ReturnType<typeof setTimeout>;let attempts=0;let toast:ReturnType<typeof setTimeout>;
-    const configured=import.meta.env.VITE_WS_URL as string|undefined;
+    const configured=process.env.NEXT_PUBLIC_WS_URL as string|undefined;
     const lab=Boolean(configured)&&['localhost','127.0.0.1'].includes(window.location.hostname);
     const url=lab?configured!: `${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`;
     const connect=()=>{
       setStatus(attempts?'reconectando':'conectando');socket=new WebSocket(url);
-      socket.onopen=()=>socket.send(JSON.stringify(lab?{action:'join-room',room:import.meta.env.VITE_WS_ROOM||'finanzas'}:{action:'authenticate',token:getToken()}));
+      socket.onopen=()=>socket.send(JSON.stringify(lab?{action:'join-room',room:process.env.NEXT_PUBLIC_WS_ROOM||'finanzas'}:{action:'authenticate',token:getToken()}));
       socket.onmessage=message=>{
         try {
           const data=JSON.parse(message.data);

@@ -1,7 +1,11 @@
+'use client';
 import { useEffect } from 'react';
 import { useAppStore } from '../store/appStore';
 /** Un canal por árbol, sin reenviar mensajes recibidos ni persistir datos personales. */
 export default function PreferenceSync(){
+  const theme=useAppStore(s=>s.theme);
+  useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
+  useEffect(()=>{useAppStore.persist.rehydrate();},[]);
   useEffect(()=>{
     if(typeof BroadcastChannel==='undefined')return;
     const channel=new BroadcastChannel('sidaa-preferences');let receiving=false;

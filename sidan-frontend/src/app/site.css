@@ -1,0 +1,19 @@
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:14px max(20px,calc((100vw - 1120px)/2)); min-height:72px; background:var(--surface-color); border-bottom:1px solid var(--border-color); }
+.site-brand { font-size:1.25rem; font-weight:800; color:var(--primary-color); }
+.site-brand span { display:block; font-size:.65rem; letter-spacing:.12em; }
+.site-header nav { display:flex; flex-wrap:wrap; gap:20px; font-weight:600; }
+.site-main { max-width:1160px; margin:0 auto; padding:40px 20px; }
+.site-main > h1 { font-size:2rem; }
+.site-hero { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding:30px 0 44px; }
+.site-hero h1 { font-size:clamp(2rem,4vw,3.2rem); margin:12px 0; }
+.site-hero p { margin-bottom:24px; }
+.site-hero-image { width:100%; height:auto; }
+.site-eyebrow { color:var(--primary-color); font-weight:700; }
+.site-lead { margin:16px 0 32px; }
+.site-footer { border-top:1px solid var(--border-color); padding:24px; text-align:center; color:var(--text-muted); background:var(--surface-color); }
+.reference-post { margin-top:28px; padding:28px; }
+.reference-post p { margin:16px 0; }
+.reference-post a { text-decoration:underline; }
+.finance-page .sidebar { top:72px; height:calc(100vh - 72px); }
+.finance-page .mobile-header { top:72px; }
+@media(max-width:700px){.site-hero{grid-template-columns:1fr;gap:16px;padding-top:0}.site-header{gap:10px;padding:12px;flex-wrap:wrap}.site-header nav{gap:12px;font-size:.85rem}.site-main{padding:24px 16px}.site-hero-image{max-width:400px;margin:auto}}

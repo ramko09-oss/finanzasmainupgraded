@@ -10,7 +10,8 @@ import { createAuthRouter } from './routes/auth.js';
 import db from './db.js';
 import { createAuthenticateToken } from './middleware/authMiddleware.js';
 import { createTransactionsRouter } from './routes/transactions.js';
-import { serveFrontend } from './frontend.js';
+import { createRequire } from 'node:module';
+const next = createRequire(new URL('../sidan-frontend/package.json', import.meta.url))('next');
 
 dotenv.config();
 
@@ -25,7 +26,7 @@ const transactionRoutes = createTransactionsRouter({ db, authenticateToken, onCh
 // Rutas a los directorios del proyecto
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const REACT_DIR = path.join(__dirname, '..', 'sidan-frontend', 'dist');
+const FRONTEND_DIR = path.join(__dirname, '..', 'sidan-frontend');
 
 // ── Trust proxy (Render, Railway, etc. usan proxy inverso) ──
 app.set('trust proxy', 1);
@@ -43,7 +44,10 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', commit: process.env.RENDER_GIT_COMMIT || null, message: 'API Finanzas corriendo', environment: process.env.NODE_ENV || 'development' });
 });
 
-serveFrontend(app, REACT_DIR);
+app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
+const nextApp = next({ dev: process.env.NEXT_DEV === '1', dir: FRONTEND_DIR });
+await nextApp.prepare();
+app.all('*', (req, res) => nextApp.getRequestHandler()(req, res));
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, '0.0.0.0', () => {
