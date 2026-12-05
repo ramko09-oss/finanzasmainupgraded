@@ -1,0 +1,4 @@
+
+> sidaa-frontend@0.0.0 lint
+> eslint src/app src/components/FavoriteButton.tsx src/components/FinanceApplication.tsx src/lib/reference.ts
+

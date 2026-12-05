@@ -1,0 +1,140 @@
+[
+  {
+    "phase": "antes",
+    "route": "inicio",
+    "run": 1,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T13:03:33.690Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 96,
+    "accessibility": 100,
+    "lcp": 2673.7989,
+    "cls": 0.0001060223981298787,
+    "tbt": 80.5
+  },
+  {
+    "phase": "antes",
+    "route": "inicio",
+    "run": 2,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T13:03:46.295Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 96,
+    "accessibility": 100,
+    "lcp": 2646.3531000000003,
+    "cls": 0.0001060223981298787,
+    "tbt": 68
+  },
+  {
+    "phase": "antes",
+    "route": "inicio",
+    "run": 3,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T13:03:59.013Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 96,
+    "accessibility": 100,
+    "lcp": 2645.3616,
+    "cls": 0.0001060223981298787,
+    "tbt": 69
+  },
+  {
+    "phase": "antes",
+    "route": "about",
+    "run": 1,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T13:04:11.453Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 98,
+    "accessibility": 100,
+    "lcp": 1070.6829,
+    "cls": 0.006932683638188936,
+    "tbt": 139
+  },
+  {
+    "phase": "antes",
+    "route": "about",
+    "run": 2,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T13:04:23.904Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1069.1705,
+    "cls": 0.006932683638188936,
+    "tbt": 129
+  },
+  {
+    "phase": "antes",
+    "route": "about",
+    "run": 3,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T13:04:36.337Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1068.273,
+    "cls": 0.006932683638188936,
+    "tbt": 119.43174999999997
+  }
+]

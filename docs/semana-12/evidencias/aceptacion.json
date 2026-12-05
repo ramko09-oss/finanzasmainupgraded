@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05T13:09:17.515Z",
+  "origin": "build Next en localhost:3000; API financiera aislada; About consulta API pública real",
+  "checks": [
+    {
+      "route": "/",
+      "axeViolations": []
+    },
+    {
+      "route": "/about",
+      "axeViolations": []
+    }
+  ],
+  "navigation": true,
+  "metadata": true,
+  "favoriteKeyboard": true,
+  "themePersistence": true,
+  "financeLogin": true,
+  "debouncedFilter": true,
+  "browserErrors": []
+}

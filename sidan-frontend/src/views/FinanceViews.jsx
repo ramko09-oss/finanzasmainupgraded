@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import useDebouncedValue from '../hooks/useDebouncedValue'
 import { db, CURRENCIES, calcMetrics, calcHealthStatus, formatCurrency, getAvailableMonths, groupByMonth } from '../api.js'
 import { renderDashboardDonut, renderDashboardEvolution, renderResumenDonut, renderEvolutionCharts, destroyCharts } from '../charts.js'
 import { currentMonth, localDate, period, categories, categoryStyle, getCategory, filterHistory, filterAnalytics } from '../finance.js'
@@ -92,7 +93,9 @@ function History({ rows, fmt, refresh, notify, historySearch: search, setHistory
   const [type, setType] = useState('ALL')
   const [selected, setSelected] = useState([])
   const [busy, setBusy] = useState(false)
-  const visible = filterHistory(rows, search, type)
+  const settledSearch = useDebouncedValue(search)
+  const searching = search !== settledSearch
+  const visible = useMemo(() => filterHistory(rows, settledSearch, type), [rows, settledSearch, type])
   // Selection is limited to the current visible list and existing records.
   const ids = selected.filter(id => visible.some(row => row.id === id))
   const all = calcMetrics(rows)
@@ -107,7 +110,7 @@ function History({ rows, fmt, refresh, notify, historySearch: search, setHistory
   return <HistoryLayout bindings={{
     'historial-search': { value: search, onChange: e => { setSearch(e.target.value); setSelected([]) }, 'aria-label': 'Buscar transacciones' },
     'historial-filter-type': { value: type, onChange: e => { setType(e.target.value); setSelected([]) }, 'aria-label': 'Tipo de operación' },
-    'btn-delete-selected': { onClick: remove, disabled: !ids.length || busy },
+    'btn-delete-selected': { onClick: remove, disabled: !ids.length || busy || searching },
     'select-all-tx': { checked: visible.length > 0 && ids.length === visible.length, onChange: e => setSelected(e.target.checked ? visible.map(row => row.id) : []), 'aria-label': 'Seleccionar todos' },
   }} content={{
     'historial-kpi-count': rows.length, 'historial-kpi-ingresos': fmt(all.totalIngresos), 'historial-kpi-gastos': fmt(all.totalGastos), 'historial-kpi-balance': fmt(all.saldoTotal),
@@ -117,7 +120,7 @@ function History({ rows, fmt, refresh, notify, historySearch: search, setHistory
       <td>{row.fecha.toLocaleDateString('es-ES')}</td><td>{row.descripcion}</td><td style={{ textAlign: 'center' }}><span className={`badge ${row.tipo === 'Ingreso' ? 'badge-income' : 'badge-expense'}`}>{row.tipo}</span></td>
       <td style={{ textAlign: 'right', fontWeight: 700, color: `var(--color-${row.tipo === 'Ingreso' ? 'income' : 'expense'})` }}>{row.tipo === 'Ingreso' ? '+' : '-'} {fmt(row.monto)}</td>
     </tr>) : <tr><td colSpan={5} style={{ textAlign: 'center', padding: 40 }}>{rows.length ? 'No se encontraron coincidencias' : 'No hay transacciones registradas aún'} <a href="#registrar">Registrar</a></td></tr>,
-    'historial-footer-info': `Mostrando ${visible.length} de ${rows.length} operaciones`,
+    'historial-footer-info': searching ? 'Actualizando búsqueda…' : `Mostrando ${visible.length} de ${rows.length} operaciones`,
     'historial-footer-balance': `Balance de lista: ${fmt(calcMetrics(visible).saldoTotal)}`,
   }} />
 }

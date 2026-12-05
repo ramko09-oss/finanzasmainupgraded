@@ -1,0 +1,39 @@
+{
+  "baselineCommit": "3e63cb6",
+  "optimizedCommit": "ef8cb9f",
+  "method": "Tres ejecuciones Mobile por ruta y versi\u00f3n, build de producci\u00f3n local",
+  "averages": [
+    {
+      "phase": "antes",
+      "route": "inicio",
+      "score": 96,
+      "lcp": 2655.1712,
+      "cls": 0.0001060223981298787,
+      "tbt": 72.5
+    },
+    {
+      "phase": "antes",
+      "route": "about",
+      "score": 98.66666666666667,
+      "lcp": 1069.3754666666666,
+      "cls": 0.006932683638188936,
+      "tbt": 129.14391666666666
+    },
+    {
+      "phase": "despues",
+      "route": "inicio",
+      "score": 99,
+      "lcp": 1609.8492,
+      "cls": 0,
+      "tbt": 71.33333333333333
+    },
+    {
+      "phase": "despues",
+      "route": "about",
+      "score": 99,
+      "lcp": 1068.523,
+      "cls": 0,
+      "tbt": 126.66666666666659
+    }
+  ]
+}

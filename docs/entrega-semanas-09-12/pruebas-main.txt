@@ -1,0 +1,53 @@
+
+> finanzas-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+▶ Autorización y recuperación con rutas reales y base aislada
+  ✔ sin token (74.0151ms)
+  ✔ esquema Basic (7.2727ms)
+  ✔ token alterado (8.0762ms)
+  ✔ token vencido (17.3456ms)
+  ✔ firma ajena (4.2725ms)
+  ✔ identidad ausente (3.4567ms)
+  ✔ usuario A solo recibe movimientos de A (10.6544ms)
+  ✔ A no puede borrar un movimiento de B (5.5717ms)
+  ✔ rechaza importes y fechas inválidos antes de tocar la base (51.6312ms)
+Error obteniendo transacciones: Error: isolated unavailable database
+    at Object.execute (file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/tests/authorization.test.mjs:13:21)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/routes/transactions.js:15:37
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:280:10)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/middleware/authMiddleware.js:10:7
+  ✔ error de base no expone detalles y una petición posterior se recupera (30.0573ms)
+✔ Autorización y recuperación con rutas reales y base aislada (261.3358ms)
+✔ Timer limpia cada intervalo de StrictMode y comienza desde cero al volver a montarse (2722.6588ms)
+✔ resize sincroniza el estado y elimina el mismo listener al desmontarse (74.7126ms)
+✔ el título responde a sus dependencias y restaura el documento al desmontarse (11.7361ms)
+✔ UserList muestra carga, datos externos y aborta las peticiones de sus montajes (15.4593ms)
+✔ UserList presenta errores HTTP y no actualiza una vista desmontada con una respuesta tardía (18.4157ms)
+✔ UserList termina una espera excesiva y limpia el plazo al desmontarse (11.7458ms)
+✔ la comparación de enero usa diciembre del año anterior y conserva el saldo acumulado (2.49ms)
+✔ la búsqueda del historial combina tipo, concepto y fecha sin modificar los registros (35.5748ms)
+✔ los filtros analíticos comparan importes en la moneda seleccionada e interpretan categorías existentes (0.8976ms)
+✔ Express sirve React desde la raíz y los enlaces antiguos redirigen sin crear otra interfaz (211.4088ms)
+✔ WebSocket: dos clientes, salas separadas, validación y limpieza (151.8413ms)
+✔ WebSocket producción: identidad decide sala y bloquea publicación arbitraria (61.2773ms)
+✔ el acceso conserva las sesiones temporales y recordadas sin mezclar almacenamientos (48.2546ms)
+✔ los nuevos movimientos conservan su fecha y se almacenan en USD desde la moneda elegida (1.3137ms)
+✔ un token expirado limpia ambas sesiones y permite a React mostrar su acceso sin cambiar la ruta (1.5267ms)
+✔ un error transitorio conserva la sesión y se propaga con su estado HTTP (1.079ms)
+✔ las fechas del primer día permanecen en el mes correcto y los importes usan los cálculos originales (48.0726ms)
+✔ Zustand deduplica, deriva lecturas y no persiste usuario ni avisos (679.1206ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5296.0661

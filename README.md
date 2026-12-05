@@ -2,7 +2,13 @@
 
 Aplicación para registrar ingresos y gastos, consultar el historial y analizar las finanzas personales.
 
-## Entrega del examen
+## Entrega de semanas 9 a 12
+
+[Abrir la entrega por semana, guía y evidencia](docs/entrega-semanas-09-12/README.md). Incluye las mejoras prioritarias, informes PDF, capturas, tomas funcionales, pruebas y comparación Lighthouse. Cada semana conserva su rama y commit.
+
+La aplicación pública en `main` conserva React + Vite. La práctica Next.js se entrega en `semana-12-nextjs`, como permite su guía; instrucciones y ficha en [Semana 12](docs/semana-12/README.md).
+
+## Entrega histórica del examen de semana 8
 
 - **Aplicación desplegada:** https://finanzasmainupgraded.onrender.com/
 - **Rama:** `main`. **Commit de la aplicación evaluada:** `f736e2eaf5acad9194d0135eb8b2261534ee3139`.
@@ -12,7 +18,7 @@ Aplicación para registrar ingresos y gastos, consultar el historial y analizar 
 
 ## Tecnologías y estructura
 
-La interfaz completa utiliza React + Vite y Chart.js. Express proporciona la API, con PostgreSQL y autenticación JWT.
+En `main`, la interfaz utiliza React + Vite y Chart.js. Express proporciona la API, con PostgreSQL, autenticación JWT y WebSocket. La rama académica `semana-12-nextjs` reutiliza el frontend con Next.js App Router.
 
 ```text
 finanzasmainupgraded/
