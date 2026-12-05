@@ -8,5 +8,5 @@ export default defineConfig({
   build: {
     manifest: 'manifest.json',
   },
-  server: { proxy: { '/api': 'http://localhost:3001', '/img': 'http://localhost:3001' } },
+  server: { proxy: { '/ws': { target: 'ws://localhost:3001', ws: true }, '/api': 'http://localhost:3001', '/img': 'http://localhost:3001' } },
 })

@@ -62,3 +62,10 @@ body { display:flow-root; }
 .experience-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
 .dialog-underlay { position:fixed; inset:0; z-index:10000; background:#0009; display:grid; place-items:center; padding:20px; }
 .detail-dialog { width:min(100%,540px); max-height:85vh; overflow:auto; padding:28px; display:flex; flex-direction:column; gap:20px; }
+
+.realtime-status,.notification-toolbar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:flex-end; margin:8px 0; color:var(--text-muted); font-size:.85rem; }
+.realtime-toast { background:var(--surface-color); border-left:4px solid var(--color-income); padding:8px; }
+.notification-panel { margin-top:24px; padding:20px; }
+.notification-panel summary { cursor:pointer; font-weight:600; }
+.notification-panel article { border-top:1px solid var(--border-color); padding:16px 0; }
+.notification-panel time { display:block; font-size:.8rem; color:var(--text-muted); }

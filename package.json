@@ -7,14 +7,15 @@
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
-    "build": "cd backend && npm install && cd ../sidan-frontend && npm install --include=dev && npm run build",
+    "build": "npm --prefix backend ci && npm --prefix server ci && npm --prefix sidan-frontend ci --include=dev && npm --prefix sidan-frontend run build",
     "dev": "node backend/server.js",
     "dev:react": "cd sidan-frontend && npm run dev",
     "test": "node --test tests/*.test.mjs",
     "preview:integration": "node scripts/preview-integration.mjs",
     "setup-git": "node scripts/setup-git.mjs",
     "auto-push": "node scripts/auto-push.mjs",
-    "push": "node scripts/publish.mjs"
+    "push": "node scripts/publish.mjs",
+    "dev:ws": "npm --prefix server start"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

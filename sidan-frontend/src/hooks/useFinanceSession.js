@@ -61,8 +61,8 @@ export default function useFinanceSession() {
     refresh()
     const update = () => { if (!document.hidden) refresh() }
     const timer = setInterval(update, 30000)
-    window.addEventListener('focus', update); document.addEventListener('visibilitychange', update)
-    return () => { clearInterval(timer); controller.current?.abort(); window.removeEventListener('focus', update); document.removeEventListener('visibilitychange', update) }
+    window.addEventListener('finanzas:remote-change', update); window.addEventListener('focus', update); document.addEventListener('visibilitychange', update)
+    return () => { clearInterval(timer); controller.current?.abort(); window.removeEventListener('finanzas:remote-change', update); window.removeEventListener('focus', update); document.removeEventListener('visibilitychange', update) }
   }, [refresh])
   return { user, rows, error, loading, updatedAt, refresh, verify, logout: () => auth.logout() }
 }

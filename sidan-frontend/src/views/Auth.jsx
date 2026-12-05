@@ -3,7 +3,7 @@ import { auth } from '../api.js'
 import AuthLayout from './AuthLayout.jsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
-export default function Auth({ toggleTheme, notify }) {
+export default function Auth({ notify }) {
   const [tab, setTab] = useState('form-login')
   const [busy, setBusy] = useState(false)
   const [email, setEmail] = useState('')
@@ -38,7 +38,6 @@ export default function Auth({ toggleTheme, notify }) {
     'form-login': { onSubmit: submit, 'aria-busy': busy },
     'form-register': { onSubmit: submit, 'aria-busy': busy },
     'login-email': { value: email, onChange: e => setEmail(e.target.value) },
-    'theme-toggle-auth': { onClick: toggleTheme },
     'auth-carousel': { onFocusCapture: () => setPaused(true) },
     'carousel-pause': { onClick: () => setPaused(value => !value), 'aria-pressed': paused },
     'carousel-track': { style: { transform: `translateX(-${slide * 100}%)` }, onTouchStart: e => { e.currentTarget.dataset.touch = e.changedTouches[0].screenX }, onTouchEnd: e => { const delta = Number(e.currentTarget.dataset.touch) - e.changedTouches[0].screenX; if (Math.abs(delta) > 50) setSlide(index => (index + (delta > 0 ? 1 : 4)) % 5) } },

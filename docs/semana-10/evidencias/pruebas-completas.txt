@@ -1,0 +1,52 @@
+
+> finanzas-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+▶ Autorización y recuperación con rutas reales y base aislada
+  ✔ sin token (60.0557ms)
+  ✔ esquema Basic (6.8466ms)
+  ✔ token alterado (6.2562ms)
+  ✔ token vencido (4.2286ms)
+  ✔ firma ajena (5.0619ms)
+  ✔ identidad ausente (3.4023ms)
+  ✔ usuario A solo recibe movimientos de A (7.5441ms)
+  ✔ A no puede borrar un movimiento de B (4.5542ms)
+  ✔ rechaza importes y fechas inválidos antes de tocar la base (42.2514ms)
+Error obteniendo transacciones: Error: isolated unavailable database
+    at Object.execute (file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/tests/authorization.test.mjs:13:21)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/routes/transactions.js:15:37
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\Shun\Downloads\finanzasmainupgraded-main (1)\finanzasmainupgraded-main\backend\node_modules\express\lib\router\index.js:280:10)
+    at file:///C:/Users/Shun/Downloads/finanzasmainupgraded-main%20(1)/finanzasmainupgraded-main/backend/middleware/authMiddleware.js:10:7
+  ✔ error de base no expone detalles y una petición posterior se recupera (15.1627ms)
+✔ Autorización y recuperación con rutas reales y base aislada (192.2397ms)
+✔ Timer limpia cada intervalo de StrictMode y comienza desde cero al volver a montarse (575.4778ms)
+✔ resize sincroniza el estado y elimina el mismo listener al desmontarse (26.7049ms)
+✔ el título responde a sus dependencias y restaura el documento al desmontarse (22.1292ms)
+✔ UserList muestra carga, datos externos y aborta las peticiones de sus montajes (12.3817ms)
+✔ UserList presenta errores HTTP y no actualiza una vista desmontada con una respuesta tardía (18.1395ms)
+✔ UserList termina una espera excesiva y limpia el plazo al desmontarse (7.1376ms)
+✔ la comparación de enero usa diciembre del año anterior y conserva el saldo acumulado (1.8138ms)
+✔ la búsqueda del historial combina tipo, concepto y fecha sin modificar los registros (88.1204ms)
+✔ los filtros analíticos comparan importes en la moneda seleccionada e interpretan categorías existentes (0.8723ms)
+✔ Express sirve React desde la raíz y los enlaces antiguos redirigen sin crear otra interfaz (183.9043ms)
+✔ WebSocket: dos clientes, salas separadas, validación y limpieza (152.4822ms)
+✔ WebSocket producción: identidad decide sala y bloquea publicación arbitraria (60.9939ms)
+✔ el acceso conserva las sesiones temporales y recordadas sin mezclar almacenamientos (49.4444ms)
+✔ los nuevos movimientos conservan su fecha y se almacenan en USD desde la moneda elegida (1.2561ms)
+✔ un token expirado limpia ambas sesiones y permite a React mostrar su acceso sin cambiar la ruta (2.0591ms)
+✔ un error transitorio conserva la sesión y se propaga con su estado HTTP (1.1236ms)
+✔ las fechas del primer día permanecen en el mes correcto y los importes usan los cálculos originales (35.5667ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3003.3241

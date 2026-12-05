@@ -1,10 +1,12 @@
+import { useThemeContext } from './context/ThemeContext'
+import LiveNotificationFeed from './components/LiveNotificationFeed'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './styles.css'
 import './App.css'
 import AppLayout from './views/AppLayout.jsx'
 import Auth from './views/Auth.jsx'
 import useFinanceSession from './hooks/useFinanceSession.js'
-import { useCurrency, useTheme } from './hooks/usePreferences.js'
+import { useCurrency } from './hooks/usePreferences.js'
 import { filterHistory } from './finance.js'
 import { formatCurrency } from './api.js'
 import Timer from './components/Timer.tsx'
@@ -22,7 +24,7 @@ export default function App() {
   const session = useFinanceSession()
   const [view, setView] = useState(getRoute)
   const [currency, setCurrency] = useCurrency()
-  const [theme, setTheme] = useTheme()
+  const { theme } = useThemeContext()
   const [search, setSearch] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchIndex, setSearchIndex] = useState(0)
@@ -43,7 +45,6 @@ export default function App() {
   }, [])
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   const notify = (message, type = 'success') => { clearTimeout(toastTimer.current); setToast({ message, type }); toastTimer.current = setTimeout(() => setToast(null), 5000) }
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
   const name = session.user?.username || 'Usuario'
   const initial = name.slice(0, 1).toUpperCase()
   const suggestions = [
@@ -67,11 +68,10 @@ export default function App() {
   return <>
     <a className="skip-link" href={session.user ? "#contenido-principal" : "#view-auth"} onClick={event => { event.preventDefault(); document.querySelector("main")?.focus() }}>Saltar al contenido principal</a>
     <div id="toast-container" aria-live="polite">{toast && <div className={`toast ${toast.type}`}>{toast.message}</div>}</div>
-    {session.user === undefined ? <div className="session-loading card" role="status">{session.error || 'Comprobando sesión…'}{session.error && <button className="btn btn-primary" onClick={session.verify}>Reintentar</button>}</div> : !session.user ? view === 'directorio' ? <main id="contenido-principal" tabIndex={-1} className="public-directory"><img className="sidebar-brand-logo" src="/img/sidaa-logo.png" alt="SIDAA Finanzas" /><DirectoryView width={width} height={height} /></main> : <Auth toggleTheme={toggleTheme} notify={notify} /> :
+    {session.user === undefined ? <div className="session-loading card" role="status">{session.error || 'Comprobando sesión…'}{session.error && <button className="btn btn-primary" onClick={session.verify}>Reintentar</button>}</div> : !session.user ? view === 'directorio' ? <main id="contenido-principal" tabIndex={-1} className="public-directory"><img className="sidebar-brand-logo" src="/img/sidaa-logo.png" alt="SIDAA Finanzas" /><DirectoryView width={width} height={height} /></main> : <Auth notify={notify} /> :
       <AppLayout view={view} bindings={{
         'app-container': { className: width < 768 ? 'layout-compact' : 'layout-wide' },
         'currency-selector': { 'aria-label': 'Moneda de visualización', value: currency, onChange: e => setCurrency(e.target.value) },
-        'theme-toggle-sidebar': { onClick: toggleTheme }, 'theme-toggle-mobile': { onClick: toggleTheme },
         'btn-logout': { onClick: session.logout }, 'btn-logout-mobile': { onClick: session.logout },
         'topbar-global-search': { role: 'combobox', 'aria-autocomplete': 'list', value: search, onFocus: () => setSearchOpen(true), onChange: e => { setSearch(e.target.value); setSearchIndex(0); setSearchOpen(true) }, onKeyDown: searchKeys, 'aria-expanded': searchOpen, 'aria-controls': 'topbar-search-dropdown' },
         'topbar-search-container': { onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) setSearchOpen(false) } },
@@ -82,7 +82,7 @@ export default function App() {
         'theme-toggle-sidebar': <><span className="theme-icon-slot">☼</span><span className="theme-text">Modo {theme === 'dark' ? 'Claro' : 'Oscuro'}</span></>,
         'topbar-search-dropdown': suggestions.length ? suggestions.map((item, index) => <button type="button" role="option" aria-selected={index === searchIndex} className={`search-dropdown-item ${index === searchIndex ? 'selected' : ''}`} key={item.id} onClick={() => choose(item)}><div className="search-item-body"><div className="search-item-title">{item.label}</div>{item.description && <div className="search-item-desc">{item.description}</div>}</div><span className="search-item-badge">{item.query ? 'Registro' : 'Apartado'}</span></button>) : <div className="search-dropdown-empty">Sin coincidencias</div>,
       }}>
-        <div className="sync-status" role="status">{session.loading ? 'Actualizando…' : session.updatedAt ? `Actualizado ${session.updatedAt.toLocaleTimeString('es-ES')}` : 'Cargando movimientos…'} <button type="button" className="btn btn-sm" disabled={session.loading} onClick={session.refresh}>Actualizar</button></div>
+        <LiveNotificationFeed userId={session.user.id} /><div className="sync-status" role="status">{session.loading ? 'Actualizando…' : session.updatedAt ? `Actualizado ${session.updatedAt.toLocaleTimeString('es-ES')}` : 'Cargando movimientos…'} <button type="button" className="btn btn-sm" disabled={session.loading} onClick={session.refresh}>Actualizar</button></div>
         {view !== 'directorio' && <div className="view-time-controls"><a className="btn btn-sm" href="#catalogo">Herramientas</a><button type="button" className="btn btn-sm" aria-pressed={showTimer} onClick={() => setShowTimer(value => !value)}>{showTimer ? 'Ocultar tiempo' : 'Mostrar tiempo'}</button>{showTimer && <Timer key={view} />}</div>}
         {session.error && <div className="sync-error" role="alert">{session.error}. {session.updatedAt ? 'Se muestran los últimos datos disponibles.' : 'No se han podido cargar los movimientos.'} <button className="btn btn-sm" onClick={session.refresh}>Reintentar</button></div>}
         {view === 'catalogo' ? <Suspense fallback={<p role="status">Cargando herramientas…</p>}><CatalogView /></Suspense> : view === 'directorio' ? <DirectoryView width={width} height={height} signedIn /> : session.updatedAt && <Suspense fallback={<p role="status">Cargando vista…</p>}><FinanceViews key={view} view={view} rows={session.rows} currency={currency} setCurrency={setCurrency} theme={theme} refresh={session.refresh} notify={notify} historySearch={historySearch} setHistorySearch={setHistorySearch} /></Suspense>}

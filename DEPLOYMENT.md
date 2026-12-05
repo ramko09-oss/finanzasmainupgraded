@@ -46,3 +46,6 @@ saludable tampoco demuestra por sí sola que el nuevo commit esté desplegado.
 No usar `npm run auto-push` en este flujo: publica sin esperar validación de la tarea.
 
 Referencias: https://render.com/docs/deploys y https://render.com/docs/deploy-hooks
+
+## Tiempo real (semana 10)
+El build instala también `server/`. El mismo proceso de Express atiende `/ws`; Render termina TLS y el navegador usa WSS. No requiere un segundo servicio ni otro deploy hook. El modo de salas libres de `npm --prefix server start` se enlaza solo a loopback para pruebas locales.

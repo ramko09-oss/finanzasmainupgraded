@@ -1,3 +1,5 @@
+import NotificationPanel, { NotificationBell } from '../components/NotificationPanel'
+import ThemeButton from '../components/ThemeButton'
 // Estructura visual original; React controla datos, eventos y navegación.
 export default function AppLayout({ bindings = {}, content = {}, view, children }) {
 return (
@@ -12,17 +14,7 @@ return (
 </div>
 <div className="mobile-actions">
 <a className="btn btn-sm" href="#directorio" aria-label="Directorio de referencia">Directorio</a>
-<button type="button" id="theme-toggle-mobile" className="theme-toggle-btn-compact" title="Cambiar tema" aria-label="Cambiar tema" {...bindings["theme-toggle-mobile"]}>
-{content["theme-toggle-mobile"] ?? <>
-<span className="theme-icon-slot">
-<svg className="theme-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
-
-</path>
-</svg>
-</span>
-</>}
-</button>
+<ThemeButton compact />
 <button type="button" id="btn-logout-mobile" className="btn-logout-compact" title="Cerrar sesión" aria-label="Cerrar sesión" {...bindings["btn-logout-mobile"]}>
 {content["btn-logout-mobile"] ?? <>
 <svg className="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -238,20 +230,7 @@ return (
 </svg>
 {"Apariencia"}
 </label>
-<button type="button" id="theme-toggle-sidebar" className="theme-toggle-btn" {...bindings["theme-toggle-sidebar"]}>
-{content["theme-toggle-sidebar"] ?? <>
-<span className="theme-icon-slot">
-<svg className="theme-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
-
-</path>
-</svg>
-</span>
-<span className="theme-text">
-{"Modo Oscuro"}
-</span>
-</>}
-</button>
+<ThemeButton />
 </div>
 <button id="btn-logout" className="btn btn-block btn-logout" {...bindings["btn-logout"]}>
 {content["btn-logout"] ?? <>
@@ -356,7 +335,7 @@ return (
 </div>
 </div>
 </header>
-{children}
+<div className="notification-toolbar"><NotificationBell /></div>{children}<NotificationPanel />
 
 
 

@@ -1,8 +1,12 @@
+import { createServer } from 'node:http';
+import { attachRealtime } from '../server/realtime.js';
 // Servidor de comprobación local: datos ficticios, sin conexión a la base de datos.
 import express from '../backend/node_modules/express/index.js';
 import { fileURLToPath } from 'node:url';
 import { serveFrontend } from '../backend/frontend.js';
 const app = express();
+const server = createServer(app);
+const realtime=attachRealtime(server,{verifyToken:token=>{if(token!=='local-test-only')throw new Error('Token inválido');return {id:1};}});
 let mode = 'normal';
 let rows = [
   { id: 1, tipo: 'Ingreso', monto: '1000.00', descripcion: 'Ingreso de prueba', fecha: '2026-10-01' },
@@ -25,8 +29,8 @@ app.get('/api/transactions', (req, res) => {
 app.post('/api/auth/register', (req, res) => res.status(201).json({ message: 'Cuenta creada' }));
 app.post('/api/transactions', (req, res) => {
   const id = Math.max(0, ...rows.map(row => row.id)) + 1;
-  rows.unshift({ id, ...req.body }); res.status(201).json({ id });
+  rows.unshift({ id, ...req.body }); realtime.publishUser(1); res.status(201).json({ id });
 });
 app.delete('/api/transactions/:id', (req, res) => { rows = rows.filter(row => row.id !== Number(req.params.id)); res.json({ message: 'Eliminada' }); });
 serveFrontend(app, fileURLToPath(new URL('../sidan-frontend/dist', import.meta.url)));
-app.listen(3002, '127.0.0.1', () => console.log('Comprobación local en http://127.0.0.1:3002 (sin acceso a datos reales)'));
+server.listen(3002, '127.0.0.1', () => console.log('Comprobación local en http://127.0.0.1:3002 (sin acceso a datos reales)'));

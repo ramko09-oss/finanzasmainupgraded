@@ -24,3 +24,5 @@ La entrada permite reconocer las opciones disponibles; el tap confirma la pulsac
 
 ## Exposición del equipo (8–10 minutos)
 Se entrega una toma funcional para apoyar la exposición. No sustituye la grabación personal del equipo: 1) contexto y vista, 2) modelo y errores detectables, 3) props/favoritos, 4) Motion y reducido, 5) modal/teclado, 6) pruebas y límites. Cada integrante puede explicar aproximadamente 1:20–1:30 y mostrar la evidencia correspondiente.
+
+Versión verificable: rama `codex/semana-09`, commit `25f5aea`. Integrada en main.

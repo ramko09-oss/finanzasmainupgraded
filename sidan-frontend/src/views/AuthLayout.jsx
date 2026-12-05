@@ -1,3 +1,4 @@
+import ThemeButton from '../components/ThemeButton'
 // Estructura visual original; React controla datos, eventos y navegación.
 export default function AuthLayout({ activeForm = 'form-login', activeSlide = 0, bindings = {}, content = {}, tabs = {}, dots = [] }) {
 return (
@@ -83,17 +84,7 @@ return (
 </div>
 <div className="auth-form-panel">
 <div className="auth-form-top-bar">
-<button type="button" id="theme-toggle-auth" className="theme-toggle-btn-compact" title="Cambiar tema visual" aria-label="Cambiar tema" {...bindings["theme-toggle-auth"]}>
-{content["theme-toggle-auth"] ?? <>
-<span className="theme-icon-slot">
-<svg className="theme-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
-
-</path>
-</svg>
-</span>
-</>}
-</button>
+<ThemeButton compact />
 </div>
 <div className="auth-form-box">
 <div className="auth-mobile-banner">
