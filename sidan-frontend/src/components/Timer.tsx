@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export default function Timer({ onTick }) {
+export default function Timer({ onTick }: { onTick?: (seconds: number) => void }) {
   const [seconds, setSeconds] = useState(0)
   useEffect(() => {
     const startedAt = Date.now()

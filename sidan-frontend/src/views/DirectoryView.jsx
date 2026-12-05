@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import UserList from '../components/UserList.jsx'
-import Timer from '../components/Timer.jsx'
+import Timer from '../components/Timer.tsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 export default function DirectoryView({ width, height, signedIn = false }) {

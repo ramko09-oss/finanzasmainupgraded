@@ -12,7 +12,7 @@ before(async () => {
   globalThis.window = dom.window; globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   server = await createServer({ root: fileURLToPath(new URL('../sidan-frontend', import.meta.url)), server: { middlewareMode: true }, logLevel: 'error' });
-  Timer = (await server.ssrLoadModule('/src/components/Timer.jsx')).default;
+  Timer = (await server.ssrLoadModule('/src/components/Timer.tsx')).default;
   UserList = (await server.ssrLoadModule('/src/components/UserList.jsx')).default;
   useViewport = (await server.ssrLoadModule('/src/hooks/useViewport.js')).default;
   useDocumentTitle = (await server.ssrLoadModule('/src/hooks/useDocumentTitle.js')).default;

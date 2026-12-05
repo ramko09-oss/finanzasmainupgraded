@@ -1,5 +1,5 @@
 // Estructura visual original; React controla datos, eventos y navegación.
-import Card from '../components/Card.jsx'
+import Card from '../components/Card.tsx'
 export default function DashboardLayout({ bindings = {}, content = {} }) {
 return (
 <section id="view-dashboard" className="view view-active" {...bindings["view-dashboard"]}>

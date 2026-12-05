@@ -1,0 +1,19 @@
+[
+  {
+    "test": "favoritos, modal, confinamiento de foco, Escape y retorno",
+    "pass": true
+  },
+  {
+    "test": "axe",
+    "violations": []
+  },
+  {
+    "test": "móvil, scroll y movimiento reducido",
+    "pass": true,
+    "transforms": [
+      "none",
+      "none",
+      "none"
+    ]
+  }
+]

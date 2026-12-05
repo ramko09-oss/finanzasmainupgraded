@@ -15,7 +15,7 @@
   --primary-light: #e8f1fb;
   --primary-subtle: rgba(47, 111, 171, 0.08);
 
-  --text-muted: #64748b;
+  --text-muted: #526278;
   --text-light: #94a3b8;
   --text-inverse: #ffffff;
 
@@ -28,15 +28,15 @@
   --border-focus: #2f6fab;
 
   /* Estados Financieros */
-  --color-income: #10b981;
+  --color-income: #087f5b;
   --color-income-bg: #ecfdf5;
   --color-income-border: #a7f3d0;
 
-  --color-expense: #ef4444;
+  --color-expense: #b91c1c;
   --color-expense-bg: #fef2f2;
   --color-expense-border: #fecaca;
 
-  --color-warning: #f59e0b;
+  --color-warning: #92400e;
   --color-warning-bg: #fffbeb;
 
   /* Tipografía y Tamaños de Texto */

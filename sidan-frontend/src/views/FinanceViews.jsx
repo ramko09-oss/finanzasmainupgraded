@@ -8,7 +8,7 @@ import HistoryLayout from './HistoryLayout.jsx'
 import AnalyticsLayout from './AnalyticsLayout.jsx'
 import SummaryLayout from './SummaryLayout.jsx'
 import ChartsLayout from './ChartsLayout.jsx'
-import Card from '../components/Card.jsx'
+import Card from '../components/Card.tsx'
 
 export default function FinanceViews(props) {
   const [month, setMonth] = useState(currentMonth)

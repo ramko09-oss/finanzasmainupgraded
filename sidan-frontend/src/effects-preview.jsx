@@ -1,7 +1,7 @@
 // Entrada exclusiva del servidor Vite de desarrollo; no se importa en producción.
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import Timer from './components/Timer.jsx'
+import Timer from './components/Timer.tsx'
 import UserList from './components/UserList.jsx'
 import useViewport from './hooks/useViewport.js'
 import useDocumentTitle from './hooks/useDocumentTitle.js'

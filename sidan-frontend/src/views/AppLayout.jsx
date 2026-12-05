@@ -69,7 +69,7 @@ return (
 </span>
 </div>
 </div>
-<nav className="sidebar-nav">
+<nav className="sidebar-nav"><a className="nav-item" href="#catalogo">Herramientas financieras</a>
 <div className="nav-section-title">
 {"MENÚ PRINCIPAL"}
 </div>
