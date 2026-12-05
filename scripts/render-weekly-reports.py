@@ -10,7 +10,7 @@ def render(f):
     subprocess.run([poppler,'-r','100','-png',str(f),str(OUT/f.stem)],check=True,capture_output=True)
 with ThreadPoolExecutor(max_workers=2) as executor:list(executor.map(render,files))
 for f in files:
-    pages=sorted(OUT.glob(f.stem+'-*.png'));w=620;h=900
+    pages=sorted(p for p in OUT.glob(f.stem+'-*.png') if p.stem.rsplit('-',1)[-1].isdigit());w=620;h=900
     sheet=Image.new('RGB',(w*min(2,len(pages)),h*((len(pages)+1)//2)),'#dce5e9')
     for i,path in enumerate(pages):
         im=Image.open(path).convert('RGB');im.thumbnail((600,855))

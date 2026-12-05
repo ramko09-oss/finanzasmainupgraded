@@ -11,7 +11,7 @@ before(async () => {
   dom = new JSDOM('<!doctype html><title>SIDAA</title><body></body>', { url: 'http://localhost/' });
   globalThis.window = dom.window; globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  server = await createServer({ root: fileURLToPath(new URL('../sidan-frontend', import.meta.url)), server: { middlewareMode: true }, logLevel: 'error' });
+  server = await createServer({ root: fileURLToPath(new URL('../sidan-frontend', import.meta.url)), server: { middlewareMode: true, hmr: false }, logLevel: 'error' });
   Timer = (await server.ssrLoadModule('/src/components/Timer.tsx')).default;
   UserList = (await server.ssrLoadModule('/src/components/UserList.jsx')).default;
   useViewport = (await server.ssrLoadModule('/src/hooks/useViewport.js')).default;
@@ -69,6 +69,16 @@ test('el título responde a sus dependencias y restaura el documento al desmonta
     await f.render(React.createElement(Probe, { title: 'Historial' })); assert.equal(document.title, 'Historial');
   } finally { await f.dispose(); }
   assert.equal(document.title, 'SIDAA');
+});
+
+test('el desmontaje conserva el título aplicado por la siguiente ruta', async () => {
+  document.title = 'SIDAA';
+  function Probe() { useDocumentTitle('Historial'); return null; }
+  const f = fixture();
+  await f.render(React.createElement(Probe));
+  document.title = 'Acerca | SIDAA Finanzas';
+  await f.dispose();
+  assert.equal(document.title, 'Acerca | SIDAA Finanzas');
 });
 
 test('UserList muestra carga, datos externos y aborta las peticiones de sus montajes', async t => {

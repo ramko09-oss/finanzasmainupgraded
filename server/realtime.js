@@ -5,7 +5,7 @@ export function validNotice(p) {
     && !Number.isNaN(Date.parse(p.createdAt)) && ['TRANSACTION_UPDATED','REMINDER'].includes(p.type);
 }
 /** Un solo servidor; modo laboratorio explícito y limitado a loopback en server.js. */
-export function attachRealtime(server, { verifyToken, lab = false } = {}) {
+export function attachRealtime(server, { verifyToken, lab = false, onUnknownUpgrade } = {}) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
   const rooms = new Map();
   const send = (client, data) => { if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify(data)); };
@@ -14,11 +14,11 @@ export function attachRealtime(server, { verifyToken, lab = false } = {}) {
   const broadcast = (room, event, payload) => { for(const client of rooms.get(room)||[]) send(client,{event,payload}); };
   const publishUser = userId => broadcast(`user:${userId}`, 'notification:new', {id:randomUUID(),type:'TRANSACTION_UPDATED',title:'Movimientos actualizados',message:'Revisa tu balance: se guardaron cambios en tus movimientos.',createdAt:new Date().toISOString()});
   const upgrade = (req,socket,head) => {
-    if (new URL(req.url,'http://localhost').pathname !== '/ws') return socket.destroy();
+    if (new URL(req.url,'http://localhost').pathname !== '/ws') return onUnknownUpgrade ? onUnknownUpgrade(req,socket,head) : socket.destroy();
     const origin = req.headers.origin;
     let originUrl; try { if(origin) originUrl=new URL(origin); } catch { return socket.destroy(); }
     if (!lab && originUrl && originUrl.host !== req.headers.host) {
-      // Vite y backend usan puertos distintos únicamente en desarrollo local.
+      // El servidor de desarrollo separado puede usar otro puerto local.
       const local = process.env.NODE_ENV !== 'production' && ['localhost','127.0.0.1'].includes(originUrl.hostname);
       if (!local) return socket.destroy();
     }

@@ -9,13 +9,13 @@
 - [Toma funcional](evidencias/demostracion-semana-12.webm). La explicación e identificación personal corresponde al equipo; esta toma no es un video grupal terminado.
 
 ## Guía de trabajo: arquitectura
-La rama `semana-12-nextjs` reutiliza `sidan-frontend`, sus estilos, componentes y API. Next.js 15 ofrece Inicio `/`, Acerca `/about` y el flujo financiero existente en `/finanzas`. No se crea otro repositorio ni un segundo frontend paralelo. Se entrega en la rama específica permitida por el apartado 6 de la guía. `main` y la URL de Render conservan React + Vite en `/`, según la instrucción de publicación del proyecto.
+La rama `semana-12-nextjs` reutiliza `sidan-frontend`, sus estilos, componentes y API. Next.js 15 ofrece Inicio `/`, Acerca `/about` y el flujo financiero existente en `/finanzas`. No se crea otro repositorio ni un segundo frontend paralelo. El hito se conserva en la rama específica y ahora se integra también en `main` y la misma URL de Render. [Validación de la integración](../integracion-next/README.md).
 
 `src/app/layout.tsx` conserva html/body y comparte header, navegación y footer mediante children. Las páginas y el layout son Server Components; FavoriteButton usa `use client`, estado y eventos. Providers contiene QueryClient y sincronización de tema; FinanceApplication carga el flujo interactivo preexistente. La hidratación del tema se ejecuta en el navegador para evitar diferencias entre servidor y cliente.
 
 About es asíncrona y llama a `getReferencePost`: consulta real a `https://jsonplaceholder.typicode.com/posts/1`, valida HTTP y estructura, limita la espera a 8 segundos y declara `next: { revalidate: 3600 }`. Un fallo muestra un mensaje comprensible sin bloquear las finanzas. Pruebas con errores HTTP, JSON y red en `prueba-api.txt`. La API de Metadata define título y descripción por ruta y permite que Next gestione las etiquetas sin duplicar head.
 
-## Instalación de esta rama
+## Instalación y reproducción del hito
 Node usado: 24.19.0; npm: 11.17.0. Usar una carpeta de trabajo sin cambios pendientes.
 
 ```powershell
@@ -25,7 +25,7 @@ npm ci
 npm run build
 ```
 
-Para revisar las páginas durante el desarrollo: `npm --prefix sidan-frontend run dev` y abrir `http://localhost:3000`. Para integrar movimientos reales se necesita la configuración PostgreSQL de [instalación](../examen/INSTALACION.md), adaptando el checkout a esta rama; `npm start` sirve Next y API en `http://localhost:3001`. La base debe ser de pruebas y su `.env` no se publica. No ejecutar la inicialización contra una base existente de producción.
+Para desarrollar la versión integrada actual: `npm run dev` y abrir `http://localhost:3001`; Next, API y WS comparten el proceso. Para integrar movimientos reales se necesita la configuración PostgreSQL de [instalación](../examen/INSTALACION.md), adaptando el checkout a esta rama; `npm start` sirve Next y API en `http://localhost:3001`. La base debe ser de pruebas y su `.env` no se publica. No ejecutar la inicialización contra una base existente de producción.
 
 Para reproducir la auditoría sin acceder a cuentas o base reales:
 

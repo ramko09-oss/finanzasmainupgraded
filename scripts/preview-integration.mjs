@@ -32,5 +32,10 @@ app.post('/api/transactions', (req, res) => {
   rows.unshift({ id, ...req.body }); realtime.publishUser(1); res.status(201).json({ id });
 });
 app.delete('/api/transactions/:id', (req, res) => { rows = rows.filter(row => row.id !== Number(req.params.id)); res.json({ message: 'Eliminada' }); });
-serveFrontend(app, fileURLToPath(new URL('../sidan-frontend/dist', import.meta.url)));
-server.listen(3002, '127.0.0.1', () => console.log('Comprobación local en http://127.0.0.1:3002 (sin acceso a datos reales)'));
+if (process.env.SIDAA_PREVIEW_FRAMEWORK === 'next') {
+  const { default: next } = await import('../sidan-frontend/node_modules/next/dist/server/next.js');
+  const frontend=next({dev:false,dir:fileURLToPath(new URL('../sidan-frontend',import.meta.url))});
+  await frontend.prepare();app.all('*',(req,res)=>frontend.getRequestHandler()(req,res));
+} else serveFrontend(app, fileURLToPath(new URL('../sidan-frontend/dist', import.meta.url)));
+const port=Number(process.env.PREVIEW_PORT || 3002);
+server.listen(port, '127.0.0.1', () => console.log(`Comprobación local en http://127.0.0.1:${port} (sin acceso a datos reales)`));

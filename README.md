@@ -6,7 +6,7 @@ Aplicación para registrar ingresos y gastos, consultar el historial y analizar 
 
 [Abrir la entrega por semana, guía y evidencia](docs/entrega-semanas-09-12/README.md). Incluye las mejoras prioritarias, informes PDF, capturas, tomas funcionales, pruebas y comparación Lighthouse. Cada semana conserva su rama y commit.
 
-La aplicación pública en `main` conserva React + Vite. La práctica Next.js se entrega en `semana-12-nextjs`, como permite su guía; instrucciones y ficha en [Semana 12](docs/semana-12/README.md).
+La aplicación integra las semanas 9 a 12 con React + Next.js 15 en `main`: Inicio `/`, Acerca `/about` y las finanzas en `/finanzas`. [Validación conjunta y compatibilidad](docs/integracion-next/README.md). Las ramas semanales conservan los hitos evaluables.
 
 ## Entrega histórica del examen de semana 8
 
@@ -18,12 +18,12 @@ La aplicación pública en `main` conserva React + Vite. La práctica Next.js se
 
 ## Tecnologías y estructura
 
-En `main`, la interfaz utiliza React + Vite y Chart.js. Express proporciona la API, con PostgreSQL, autenticación JWT y WebSocket. La rama académica `semana-12-nextjs` reutiliza el frontend con Next.js App Router.
+La interfaz utiliza React, Next.js App Router y Chart.js. Express mantiene la API PostgreSQL, JWT y WebSocket en el mismo proceso y origen. El desarrollo semanal evolucionó de Context a Zustand, conservando TanStack Query y los componentes accesibles.
 
 ```text
 finanzasmainupgraded/
 ├── backend/               API, autenticación y acceso a la base de datos
-├── sidan-frontend/        Aplicación React + Vite y recursos visuales
+├── sidan-frontend/        Aplicación React + Next y recursos visuales
 ├── tests/                 Pruebas de regresión
 ├── scripts/               Publicación, configuración y comprobación local
 ├── tools/react-inspector/ Inspector local de componentes
@@ -44,7 +44,7 @@ finanzasmainupgraded/
 
 ## Ejecutar localmente
 
-Sigue la [guía de instalación](docs/examen/INSTALACION.md). Requiere Git, Node.js 22.12+ de la rama 22 o Node.js 24, npm y una base PostgreSQL de pruebas accesible con SSL. El archivo `.env` se configura en la **raíz** del repositorio. `backend/.env.example` contiene valores heredados de MySQL: utiliza los valores PostgreSQL de la guía para reproducir la configuración evaluada.
+Sigue la [guía de instalación actual](docs/entrega-semanas-09-12/INSTALACION.md). Requiere Git, Node.js 22.12+ de la rama 22 o Node.js 24, npm y una base PostgreSQL de pruebas accesible con SSL. El archivo `.env` se configura en la **raíz** del repositorio. `backend/.env.example` contiene valores heredados de MySQL: utiliza los valores PostgreSQL de la guía para reproducir la configuración evaluada.
 
 ```powershell
 npm run build
@@ -65,7 +65,7 @@ La inicialización se necesita para preparar las tablas de una base nueva; no se
 - Monedas USD, EUR, PEN y MXN; tema claro u oscuro y navegación móvil.
 - [Directorio de referencia](https://finanzasmainupgraded.onrender.com/#directorio) con fuente externa, búsqueda, recarga, temporizador y adaptación de pantalla; accesible también sin iniciar sesión.
 
-Hay una sola aplicación, servida desde `/`. Los enlaces antiguos `/react/` redirigen a esa misma aplicación. No se carga ninguna interfaz paralela ni se necesita un script externo de Chart.js.
+Hay una sola aplicación Next desde `/`, con el área financiera en `/finanzas`. Los enlaces antiguos `/react/` y los marcadores `/#historial`, `/#resumen` y otros apartados financieros llevan a `/finanzas`. No se carga ninguna interfaz paralela ni se necesita un script externo de Chart.js.
 
 Los movimientos se actualizan manualmente y cada 30 segundos mientras la página está visible. Los errores de conexión conservan los últimos datos cargados y permiten reintentar. Una sesión inválida oculta los datos y vuelve al acceso. Los tipos de cambio son las referencias configuradas del sistema, no cotizaciones en tiempo real; los importes se almacenan en USD como antes.
 

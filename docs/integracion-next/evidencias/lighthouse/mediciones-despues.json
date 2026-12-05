@@ -1,0 +1,140 @@
+[
+  {
+    "phase": "despues",
+    "route": "inicio",
+    "run": 1,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T14:41:43.511Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1612.2911,
+    "cls": 0,
+    "tbt": 79
+  },
+  {
+    "phase": "despues",
+    "route": "inicio",
+    "run": 2,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T14:41:56.145Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1593.8915000000002,
+    "cls": 0,
+    "tbt": 68.5
+  },
+  {
+    "phase": "despues",
+    "route": "inicio",
+    "run": 3,
+    "url": "http://127.0.0.1:3000/",
+    "fetchTime": "2026-12-05T14:42:08.842Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1592.9605999999999,
+    "cls": 0,
+    "tbt": 75
+  },
+  {
+    "phase": "despues",
+    "route": "about",
+    "run": 1,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T14:42:21.630Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1071.7308,
+    "cls": 0,
+    "tbt": 137
+  },
+  {
+    "phase": "despues",
+    "route": "about",
+    "run": 2,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T14:42:34.293Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 98,
+    "accessibility": 100,
+    "lcp": 1070.1893,
+    "cls": 0,
+    "tbt": 148
+  },
+  {
+    "phase": "despues",
+    "route": "about",
+    "run": 3,
+    "url": "http://127.0.0.1:3000/about",
+    "fetchTime": "2026-12-05T14:42:46.933Z",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "profile": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "score": 99,
+    "accessibility": 100,
+    "lcp": 1079.5222,
+    "cls": 0,
+    "tbt": 130
+  }
+]

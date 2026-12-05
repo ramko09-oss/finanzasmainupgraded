@@ -1,4 +1,3 @@
-import ThemeButton from '../components/ThemeButton'
 // Estructura visual original; React controla datos, eventos y navegación.
 export default function AuthLayout({ activeForm = 'form-login', activeSlide = 0, bindings = {}, content = {}, tabs = {}, dots = [] }) {
 return (
@@ -84,7 +83,7 @@ return (
 </div>
 <div className="auth-form-panel">
 <div className="auth-form-top-bar">
-<ThemeButton compact />
+
 </div>
 <div className="auth-form-box">
 <div className="auth-mobile-banner">

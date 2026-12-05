@@ -1,7 +1,17 @@
+'use client';
 import { useEffect } from 'react';
 import { useAppStore } from '../store/appStore';
 /** Un canal por árbol, sin reenviar mensajes recibidos ni persistir datos personales. */
 export default function PreferenceSync(){
+  const theme=useAppStore(s=>s.theme);
+  useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
+  useEffect(()=>{
+    try {
+      if(localStorage.getItem('sidaa-app-store')) { void useAppStore.persist.rehydrate(); return; }
+      const previous=localStorage.getItem('finanzas_theme');
+      useAppStore.getState().setTheme(previous==='dark'||previous==='light'?previous:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    } catch { /* El tema de esta sesión sigue funcionando si el almacenamiento está bloqueado. */ }
+  },[]);
   useEffect(()=>{
     if(typeof BroadcastChannel==='undefined')return;
     const channel=new BroadcastChannel('sidaa-preferences');let receiving=false;

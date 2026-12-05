@@ -1,0 +1,22 @@
+import {createServer} from 'node:http';
+import express from '../backend/node_modules/express/index.js';
+import jwt from '../backend/node_modules/jsonwebtoken/index.js';
+import {createAuthRouter} from '../backend/routes/auth.js';
+import {createTransactionsRouter} from '../backend/routes/transactions.js';
+import {createAuthenticateToken} from '../backend/middleware/authMiddleware.js';
+import {createNextFrontend} from '../backend/nextFrontend.js';
+import {attachRealtime} from '../server/realtime.js';
+import {createMemoryDb} from '../tests/fixtures/memoryDb.mjs';
+// Rutas, JWT y WebSocket reales; almacenamiento efímero y enlace solo a loopback.
+const jwtSecret='isolated-preview-key-never-used-in-production';
+const db=createMemoryDb(), app=express(), server=createServer(app);
+const realtime=attachRealtime(server,{verifyToken:token=>jwt.verify(token,jwtSecret,{algorithms:['HS256']})});
+const authenticateToken=createAuthenticateToken(jwtSecret);
+app.use(express.json());
+app.use('/api/auth',createAuthRouter({db,authenticateToken,jwtSecret}));
+app.use('/api/transactions',createTransactionsRouter({db,authenticateToken,onChange:realtime.publishUser}));
+app.get('/api/health',(_req,res)=>res.json({status:'ok',environment:'isolated-next-integration'}));
+app.use('/api',(_req,res)=>res.status(404).json({error:'Ruta no encontrada'}));
+const frontend=await createNextFrontend();app.all('*',frontend.handle);
+server.listen(Number(process.env.PREVIEW_PORT||3000),'127.0.0.1',()=>console.log('Next + API real + WS: http://127.0.0.1:'+(process.env.PREVIEW_PORT||3000)+'; almacenamiento aislado en memoria.'));
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{realtime.close();server.close();await frontend.close();process.exit(0);});

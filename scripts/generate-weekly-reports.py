@@ -1,6 +1,6 @@
 """Genera informes breves a partir de evidencias reales conservadas en docs/."""
 from pathlib import Path
-import json, statistics, re
+import json, statistics, re, sys
 from xml.sax.saxutils import escape
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak
 from reportlab.lib import colors
@@ -34,6 +34,7 @@ def table(rows,widths=None):
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e5f2f4')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f6f8fa')]),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),4),('LINEBELOW',(0,0),(-1,0),.5,colors.HexColor('#8abfc8'))]))
     return t
 def build(relative,pages,expected):
+    if '--next-only' in sys.argv and 'semana-12/' not in relative:return
     target=ROOT/relative;target.parent.mkdir(parents=True,exist_ok=True)
     story=[]
     for i,items in enumerate(pages):
@@ -133,7 +134,7 @@ for phase,records in [('antes',before),('despues',after)]:
 (ROOT/'docs/semana-12/evidencias/comparacion.json').write_text(json.dumps({'baselineCommit':'3e63cb6','optimizedCommit':'ef8cb9f','method':'Tres ejecuciones Mobile por ruta y versión, build de producción local','averages':summary},indent=2),encoding='utf8')
 build('docs/semana-12/Ficha_Arquitectura_Semana_12.pdf',[[
  p('Semana 12 · Ficha de arquitectura','TitleES'),repo('semana-12-nextjs','ef8cb9f (mejora) / 3e63cb6 (base)'),
- p('Next.js 15.5.29, TypeScript y App Router, sobre el frontend existente. Entrega en rama específica, opción admitida por la guía. La producción main conserva React + Vite en /; no se publica otra interfaz en paralelo.'),
+ p('Next.js 15.5.29, TypeScript y App Router, sobre el frontend existente. El hito de semana-12-nextjs se integra en main: Inicio /, Acerca /about y finanzas /finanzas en una sola aplicación. Se conserva el diseño, la API y el WebSocket; véase la validación conjunta en docs/integracion-next.'),
  table([['Archivo / ruta','Responsabilidad y ejecución'],['src/app/layout.tsx','Servidor: html/body, header, navegación y footer compartidos; children contiene la página activa.'],['src/app/page.tsx → /','Servidor: bienvenida y funciones financieras; imagen optimizada y botón cliente.'],['src/app/about/page.tsx → /about','Servidor asíncrono: propósito y publicación de API pública.'],['FavoriteButton.tsx','Cliente: useState booleano, onClick y aria-pressed. La interactividad justifica use client.'],['Providers / PreferenceSync','Cliente: QueryClient único, tema y canal entre pestañas. Hidratación solo en navegador.'],['/finanzas / FinanceApplication','Carga cliente del flujo existente de sesión, movimientos, gráficas y notificaciones.'],['src/lib/reference.ts','Fetch con HTTP/JSON validados, espera máxima 8 s y revalidación explícita de 3.600 s.']],[170,W-170]),
  h('Datos, errores y metadata'),p('Fuente: https://jsonplaceholder.typicode.com/posts/1. La consulta ocurre en el servidor y presenta un mensaje si falla; las finanzas siguen disponibles. La Metadata API define título y descripción por página sin duplicar etiquetas head.'),
  h('Decisiones de arquitectura'),p('Se deja en servidor el contenido que no necesita estado del navegador. El botón y las preferencias se aíslan como componentes cliente; pasar children por Providers no convierte las páginas servidor en componentes cliente. El layout evita repetir navegación y pie. Rutas, favorito, API, metadata y responsive se comprobaron en aceptacion.json.'),

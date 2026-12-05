@@ -12,14 +12,16 @@ Abrir primero el informe de cada semana y después su evidencia. Se preserva la 
 | Semana 11 | `feature/week11-tanstack-query` y `codex/semana-11`, `aab58ab7c915bb66525ed42f92d5a27c352e13cb` | [Informe, 4 páginas](../semana-11/Informe_Semana_11.pdf) |
 | Semana 12 | `semana-12-nextjs`; base `3e63cb6`, mejora `ef8cb9f` (también `mejora-performance`) | [Ficha, 1 página](../semana-12/Ficha_Arquitectura_Semana_12.pdf) y [laboratorio, 4 páginas](../semana-12/Informe_Laboratorio_Semana_12.pdf) |
 
-- [Aplicación pública](https://finanzasmainupgraded.onrender.com/): React + Vite en `/`, rama `main`.
+- [Aplicación pública](https://finanzasmainupgraded.onrender.com/): React + Next.js 15 en `/`, `/about` y `/finanzas`, rama `main`.
 - [Repositorio](https://github.com/ramko09-oss/finanzasmainupgraded).
-- [Rama Next.js](https://github.com/ramko09-oss/finanzasmainupgraded/tree/semana-12-nextjs): misma carpeta del frontend, rutas `/`, `/about` y `/finanzas`. La guía permite entrega en rama; no reemplaza la aplicación pública.
+- [Rama Next.js](https://github.com/ramko09-oss/finanzasmainupgraded/tree/semana-12-nextjs): misma carpeta del frontend, rutas `/`, `/about` y `/finanzas`. El trabajo de esta rama se integró en `main` para usar una sola aplicación pública.
 - [Instalación actual y pruebas aisladas](INSTALACION.md). La guía histórica de semana 8 conserva su commit propio y no debe confundirse con estas versiones.
 
 Los hashes anteriores identifican las implementaciones. Los commits posteriores de informes y organización se consultan en el historial; no cambian retroactivamente los resultados de las pruebas anteriores.
 
-La mejora del filtro con espera de 180 ms también se incorporó a `main`. [Regresión final](verificacion-entrega.json): entrada inmediata, resultado filtrado, bloqueo del borrado durante la espera, 120 enlaces locales comprobados, reproducción WebM e índice móvil sin desbordamiento. [Batería de producción](pruebas-main.txt): 29 pruebas aprobadas. La rama Next incluye además la prueba de su consulta de servidor (30 en total).
+Registro previo a la integración Next: la mejora del filtro con espera de 180 ms también se incorporó a `main`. [Regresión final](verificacion-entrega.json): entrada inmediata, resultado filtrado, bloqueo del borrado durante la espera, 120 enlaces locales comprobados, reproducción WebM e índice móvil sin desbordamiento. [Batería de producción](pruebas-main.txt): 29 pruebas aprobadas. La rama Next incluye además la prueba de su consulta de servidor (30 en total).
+
+[Integración final de las cuatro semanas](../integracion-next/README.md): pruebas de Next, API real con base aislada, avisos entre sesiones, accesibilidad y compatibilidad. Los registros anteriores se conservan como evidencias históricas; no se presentan como pruebas del nuevo despliegue.
 
 ## 2. Mejoras prioritarias solicitadas
 

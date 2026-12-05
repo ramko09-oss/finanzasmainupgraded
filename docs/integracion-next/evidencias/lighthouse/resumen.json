@@ -1,0 +1,23 @@
+{
+  "scope": "Comprobación adicional de integración; no sustituye comparación histórica antes/después de semana 12",
+  "averages": [
+    {
+      "ruta": "inicio",
+      "corridas": 3,
+      "score": 99,
+      "accessibility": 100,
+      "lcp": 1599.7144,
+      "cls": 0,
+      "tbt": 74.16666666666667
+    },
+    {
+      "ruta": "about",
+      "corridas": 3,
+      "score": 98.66666666666667,
+      "accessibility": 100,
+      "lcp": 1073.8141,
+      "cls": 0,
+      "tbt": 138.33333333333334
+    }
+  ]
+}

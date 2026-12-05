@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05T14:41:23.153Z",
+  "origin": "http://127.0.0.1:3000",
+  "scope": "Next build producción; rutas Express, JWT y WS reales; base aislada en memoria; JSONPlaceholder real salvo fallo 503 inyectado",
+  "checks": [
+    {
+      "name": "Inicio y Acerca: layout, API real, favorito con teclado y salto al contenido",
+      "pass": true
+    },
+    {
+      "name": "Enlaces anteriores, registro y acceso mediante API real",
+      "pass": true
+    },
+    {
+      "name": "WebSocket de dos sesiones, contador, lectura y conservación al cambiar de ruta",
+      "pass": true
+    },
+    {
+      "name": "Zustand: tema persistente, BroadcastChannel y exclusión de datos de cuenta del store persistido",
+      "pass": true
+    },
+    {
+      "name": "Formulario, guardado, consulta, filtro con debounce y borrado",
+      "pass": true
+    },
+    {
+      "name": "Tarjetas tipadas, favoritos, modal React Aria, API, paginación, caché y recuperación",
+      "pass": true
+    },
+    {
+      "name": "Movimiento reducido, ocho escenarios de importes largos y todas las vistas financieras",
+      "pass": true
+    },
+    {
+      "name": "Cierre de sesión y ausencia de errores JavaScript",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

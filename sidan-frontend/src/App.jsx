@@ -22,7 +22,7 @@ const fold = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 const getRoute = () => Object.hasOwn(destinations, window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'dashboard'
 export default function App() {
   const session = useFinanceSession()
-  useEffect(() => { useAppStore.getState().setUser(session.user ? { id: session.user.id, username: session.user.username } : null) }, [session.user])
+  useEffect(() => { if (session.user === undefined) return; useAppStore.getState().setUser(session.user ? { id: session.user.id, username: session.user.username } : null) }, [session.user])
   const [view, setView] = useState(getRoute)
   const [currency, setCurrency] = useCurrency()
   const theme = useAppStore(state => state.theme)
@@ -40,9 +40,13 @@ export default function App() {
     const resetSearch = () => { setHistorySearch(''); setSearch(''); setSearchOpen(false) }
     const storage = e => { if (!e.key || ['finanzas_jwt', 'finanzas_user'].includes(e.key)) resetSearch() }
     window.addEventListener('hashchange', route)
+    window.addEventListener('popstate', route)
+    // El fragmento puede cambiar mientras Next carga el componente dinámico.
+    // Leerlo otra vez al instalar los listeners evita conservar la vista anterior.
+    setView(getRoute())
     window.addEventListener('finanzas:session', resetSearch)
     window.addEventListener('storage', storage)
-    return () => { window.removeEventListener('hashchange', route); window.removeEventListener('finanzas:session', resetSearch); window.removeEventListener('storage', storage); clearTimeout(toastTimer.current) }
+    return () => { window.removeEventListener('hashchange', route); window.removeEventListener('popstate', route); window.removeEventListener('finanzas:session', resetSearch); window.removeEventListener('storage', storage); clearTimeout(toastTimer.current) }
   }, [])
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   const notify = (message, type = 'success') => { clearTimeout(toastTimer.current); setToast({ message, type }); toastTimer.current = setTimeout(() => setToast(null), 5000) }
@@ -67,7 +71,6 @@ export default function App() {
     if (e.key === 'Enter') { e.preventDefault(); choose(suggestions[searchIndex] || suggestions[0]) }
   }
   return <>
-    <a className="skip-link" href={session.user ? "#contenido-principal" : "#view-auth"} onClick={event => { event.preventDefault(); document.querySelector("main")?.focus() }}>Saltar al contenido principal</a>
     <div id="toast-container" aria-live="polite">{toast && <div className={`toast ${toast.type}`}>{toast.message}</div>}</div>
     {session.user === undefined ? <div className="session-loading card" role="status">{session.error || 'Comprobando sesión…'}{session.error && <button className="btn btn-primary" onClick={session.verify}>Reintentar</button>}</div> : !session.user ? view === 'directorio' ? <main id="contenido-principal" tabIndex={-1} className="public-directory"><img className="sidebar-brand-logo" src="/img/sidaa-logo.png" alt="SIDAA Finanzas" /><DirectoryView width={width} height={height} /></main> : <Auth notify={notify} /> :
       <AppLayout view={view} bindings={{

@@ -16,7 +16,7 @@ Autenticar Git mediante Git Credential Manager o SSH; nunca versionar tokens.
 - `.github/workflows/deploy.yml` despliega con el secreto
   `RENDER_DEPLOY_HOOK_URL`, configurado en GitHub Actions.
 - El build instala dependencias de desarrollo del frontend con `--include=dev`
-  para disponer de Vite aunque Render tenga `NODE_ENV=production`.
+  para compilar Next y TypeScript aunque Render tenga `NODE_ENV=production`.
 - No disparar un hook local adicional; cada push debe generar un solo despliegue.
 - Webhook directo de GitHub `678441791`: desactivado reversiblemente para evitar
   que duplique el despliegue de Actions. No reactivarlo mientras se use el workflow.
@@ -49,3 +49,6 @@ Referencias: https://render.com/docs/deploys y https://render.com/docs/deploy-ho
 
 ## Tiempo real (semana 10)
 El build instala también `server/`. El mismo proceso de Express atiende `/ws`; Render termina TLS y el navegador usa WSS. No requiere un segundo servicio ni otro deploy hook. El modo de salas libres de `npm --prefix server start` se enlaza solo a loopback para pruebas locales.
+
+## Aplicación unificada desde semana 12
+El build produce `sidan-frontend/.next`. `npm start` prepara Next y mantiene Express y WebSocket en el mismo proceso. `/` y `/about` comparten layout; `/finanzas` conserva los flujos existentes. No se usa `output: standalone`, ni se inicia otro servicio o una segunda interfaz Vite. No cambia el esquema ni se inicializa la base de producción.

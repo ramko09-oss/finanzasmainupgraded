@@ -7,14 +7,14 @@ return (
 {content["app-container"] ?? <>
 <header className="mobile-header">
 <div className="mobile-brand">
-<img src="img/sidaa-logo.png" alt="SIDAA" className="mobile-logo-img" />
+<img src="/img/sidaa-logo.png" alt="SIDAA" className="mobile-logo-img" />
 <span className="mobile-brand-title">
 {"SIDAA"}
 </span>
 </div>
 <div className="mobile-actions">
 <a className="btn btn-sm" href="#directorio" aria-label="Directorio de referencia">Directorio</a>
-<ThemeButton compact />
+
 <button type="button" id="btn-logout-mobile" className="btn-logout-compact" title="Cerrar sesión" aria-label="Cerrar sesión" {...bindings["btn-logout-mobile"]}>
 {content["btn-logout-mobile"] ?? <>
 <svg className="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -34,7 +34,7 @@ return (
 </header>
 <aside className="sidebar">
 <div className="sidebar-brand-card">
-<img src="img/sidaa-logo.png" alt="SIDAA" className="sidebar-brand-logo" />
+<img src="/img/sidaa-logo.png" alt="SIDAA" className="sidebar-brand-logo" />
 <div className="sidebar-brand-meta">
 <span className="sidebar-brand-name">
 {"SIDAA"}

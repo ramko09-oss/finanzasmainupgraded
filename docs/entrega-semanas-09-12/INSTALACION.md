@@ -1,7 +1,7 @@
-# Instalar y abrir las entregas actuales
+# Instalar y ejecutar SIDAA (versión integrada)
 
-## Aplicación integrada de producción (main)
-Requisitos usados: Node 24.19.0, npm 11.17.0 y Git. PostgreSQL de pruebas para guardar datos reales. Los comandos se ejecutan en la raíz.
+## Requisitos
+Git, Node.js 22.12+ de la rama 22 o Node.js 24, npm y PostgreSQL de pruebas. Ejecutar los comandos desde la raíz del repositorio. La aplicación usa Next.js 15; Vite queda únicamente como herramienta de pruebas e inspección del historial.
 
 ```powershell
 git clone https://github.com/ramko09-oss/finanzasmainupgraded.git
@@ -10,30 +10,35 @@ npm ci
 npm run build
 ```
 
-Crear `.env` en la raíz con PORT=3001, DB_TYPE=postgres, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL=true y JWT_SECRET aleatorio propio. No versionar ese archivo ni copiar credenciales de producción. Solo en una base nueva y vacía de pruebas, preparar tablas con `node backend/init_postgres_db.js`. Luego:
+## Con una base de pruebas
+Crear `.env` en la raíz con `PORT=3001`, `DB_TYPE=postgres`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true` y un `JWT_SECRET` aleatorio propio. No publicar credenciales. Solo si la base está nueva y vacía, preparar las tablas con `node backend/init_postgres_db.js`; nunca hacerlo sobre la base de producción.
 
 ```powershell
 npm start
 ```
 
-Abrir `http://localhost:3001`. El proceso sirve la aplicación, API y WebSocket. Comprobar `/api/health` y crear una cuenta propia de pruebas. Health confirma el proceso, no por sí solo la base de datos. Para desarrollo, mantener el backend y abrir otra terminal con `npm run dev:react` (Vite indica su puerto).
+Abrir `http://localhost:3001`. Inicio `/`, Acerca `/about` y Mis finanzas `/finanzas` comparten Next, API y WebSocket. `/api/health` confirma el proceso; no demuestra por sí solo que la base sea accesible. Para desarrollo con recarga automática usar `npm run dev` en lugar de `npm start`, en el mismo puerto.
 
-## Pruebas sin base ni cuentas reales
-Después de instalar/compilar:
+## Comprobar sin base ni cuentas reales
+Después de instalar y compilar:
 
 ```powershell
 npm run preview:integration
 ```
 
-Abrir `http://127.0.0.1:3002`. Este servidor usa datos sintéticos en memoria. Para los tests, `npm test`; para semana 11, `node scripts/check-week11.mjs`. Las cuentas introducidas en este modo no existen en Render.
+Abrir `http://127.0.0.1:3000`. Este servidor usa las rutas de autenticación y movimientos reales, con almacenamiento temporal en memoria. Permite registrar una cuenta, probar movimientos y usar dos pestañas; los datos se pierden al cerrarlo. No conecta con Render. En otra terminal:
+
+```powershell
+npm test
+npm run check:integration
+npm --prefix sidan-frontend run typecheck
+npm --prefix sidan-frontend run lint
+```
+
+Las pruebas de navegador requieren Chrome y los binarios de grabación de Playwright (`npx playwright install`). La auditoría usa una API pública real; hace falta Internet. Las pruebas negativas con errores controlados se distinguen de la producción.
 
 ## Revisar una semana histórica
-Usar otra copia del repositorio o guardar primero los cambios propios. Seleccionar la rama indicada en el índice, ejecutar `npm run build` y seguir el README de esa semana. No asumir que Context sigue en main: se conserva en codex/semana-10 y después se migra a Zustand.
+Usar otra copia del repositorio, seleccionar la rama y el commit del índice y seguir su README. Context se conserva en `codex/semana-10`: la guía 11 lo migra a Zustand. Las mediciones antes/después de semana 12 identifican sus dos commits; no deben sobrescribirse con cifras de otro entorno. Los scripts históricos pueden requerir el frontend Vite de su rama. Para la integración actual utilizar los comandos de esta página.
 
-## Semana 12 (rama Next)
-Clonar con `git clone --branch semana-12-nextjs https://github.com/ramko09-oss/finanzasmainupgraded.git sidaa-semana-12`. Dentro de esa carpeta ejecutar `npm ci` y `npm run build`.
-
-Para Inicio/Acerca en desarrollo: `npm --prefix sidan-frontend run dev`, puerto 3000. Para toda la aplicación integrada, configurar base de pruebas y ejecutar `npm start`, puerto 3001. Para el entorno aislado de auditoría, seguir [README de semana 12](../semana-12/README.md), que indica las dos variables del servidor local en puerto 3000.
-
-## Abrir los archivos de evidencia
-PDF: cualquier visor PDF. HTML Lighthouse: Chrome o Edge. PNG: cualquier visor de imágenes. WebM: navegador o reproductor compatible. JSON/TXT: registro detallado para reproducir las pruebas. Ninguna captura o toma requiere iniciar sesión en producción.
+## Evidencias
+PDF: visor PDF. Reportes Lighthouse HTML: Chrome/Edge. Capturas PNG: visor de imágenes. Tomas WebM: navegador o reproductor. JSON/TXT: resultados detallados. Las tomas de prueba no sustituyen la exposición e identificación personal del equipo.

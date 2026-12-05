@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-05T14:36:57.121Z",
+  "route": "/",
+  "hmrWebSocket": true,
+  "errors": [],
+  "scope": "Inicio y canal HMR con servidor integrado. Base MySQL local no disponible; no se probaron datos en desarrollo."
+}
