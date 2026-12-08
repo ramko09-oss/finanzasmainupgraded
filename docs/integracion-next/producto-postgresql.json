@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-08T16:17:10.309Z",
+  "scope": "PostgreSQL 17 local, esquema del repositorio, Express y Next de producción",
+  "checks": [
+    "Registro y acceso con PostgreSQL",
+    "Alta en el límite del esquema, rechazo del exceso y edición",
+    "Sesión y movimiento corregido conservados al reiniciar la aplicación",
+    "Borrado y lista vacía"
+  ]
+}

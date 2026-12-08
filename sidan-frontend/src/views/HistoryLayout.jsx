@@ -136,6 +136,7 @@ return (
 </select>
 </div>
 <div className="toolbar-actions">
+<button id="btn-edit-selected" className="btn btn-compact" title="Selecciona un movimiento para editarlo" {...bindings["btn-edit-selected"]}>Editar movimiento</button>
 <button id="btn-delete-selected" className="btn btn-danger btn-compact" disabled title="Selecciona al menos una casilla para eliminar" {...bindings["btn-delete-selected"]}>
 {content["btn-delete-selected"] ?? <>
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{"verticalAlign": "-2px", "marginRight": "4px"}}>

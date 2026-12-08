@@ -1,4 +1,4 @@
-import { calcMetrics, filterByMonth } from './api.js'
+import { calcMetrics, filterByMonth, CURRENCIES, formatCurrency } from './api.js'
 
 export const categories = ['Comida y bebidas', 'Compras', 'Vivienda', 'Transporte', 'Vehículo', 'Vida y entretenimiento', 'Comunicación, PC', 'Gastos financieros', 'Inversiones', 'Otros']
 export const categoryStyle = {
@@ -33,9 +33,9 @@ export function getCategory(tx) {
   ]
   return categories[rules.findIndex(rule => rule.test((tx.descripcion || '').toLowerCase()))] || 'Otros'
 }
-export function filterHistory(rows, query, type) {
+export function filterHistory(rows, query, type, currency = 'USD') {
   const text = query.trim().toLowerCase()
-  return rows.filter(t => (type === 'ALL' || t.tipo === type) && (!text || `${t.descripcion} ${t.tipo} ${t.monto} ${t.fecha.toLocaleDateString('es-ES')} ${localDate(t.fecha)}`.toLowerCase().includes(text)))
+  return rows.filter(t => (type === 'ALL' || t.tipo === type) && (!text || `${t.descripcion} ${t.tipo} ${(t.monto * CURRENCIES[currency].rate).toFixed(2)} ${formatCurrency(t.monto, currency)} ${t.fecha.toLocaleDateString('es-ES')} ${localDate(t.fecha)}`.toLowerCase().includes(text)))
 }
 export function filterAnalytics(rows, filters, rate) {
   return rows.filter(t => {

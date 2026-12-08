@@ -44,7 +44,7 @@ finanzasmainupgraded/
 
 ## Ejecutar localmente
 
-Sigue la [guía de instalación actual](docs/entrega-semanas-09-12/INSTALACION.md). Requiere Git, Node.js 22.12+ de la rama 22 o Node.js 24, npm y una base PostgreSQL de pruebas accesible con SSL. El archivo `.env` se configura en la **raíz** del repositorio. `backend/.env.example` contiene valores heredados de MySQL: utiliza los valores PostgreSQL de la guía para reproducir la configuración evaluada.
+Sigue la [guía de instalación actual](docs/entrega-semanas-09-12/INSTALACION.md). Requiere Git, Node.js 22.12+ de la rama 22 o Node.js 24, npm y una base PostgreSQL de pruebas accesible con SSL. El archivo `.env` se configura en la **raíz** del repositorio. `backend/.env.example` sirve de plantilla para PostgreSQL.
 
 ```powershell
 npm run build
@@ -52,22 +52,24 @@ node backend/init_postgres_db.js
 npm start
 ```
 
-La inicialización se necesita para preparar las tablas de una base nueva; no se ejecuta como parte de cada despliegue. Abre `http://localhost:3001`. Para desarrollar la interfaz, deja el backend iniciado y ejecuta `npm run dev:react` en otra terminal.
+La inicialización se necesita para preparar las tablas de una base nueva; no se ejecuta como parte de cada despliegue. Abre `http://localhost:3001`. Para desarrollar la aplicación integrada, usa `npm run dev` en lugar de `npm start`.
 
 ## Funciones
 
 - Registro de cuenta, acceso, sesión temporal o recordada y cierre de sesión.
 - Registro de ingresos y gastos con fecha, descripción y categoría.
-- Historial con búsqueda, filtro por tipo, selección y eliminación confirmada.
+- Historial con búsqueda por concepto, fecha o importe en la moneda elegida, edición de un movimiento y eliminación confirmada.
 - Dashboard con saldo acumulado, comparación mensual, gráficos y salud financiera.
 - Analítica por categorías con periodo, búsqueda, tipo e intervalos de importe.
 - Resumen mensual y gráficas de evolución, ingresos, gastos y balance.
 - Monedas USD, EUR, PEN y MXN; tema claro u oscuro y navegación móvil.
-- [Directorio de referencia](https://finanzasmainupgraded.onrender.com/#directorio) con fuente externa, búsqueda, recarga, temporizador y adaptación de pantalla; accesible también sin iniciar sesión.
+- [Directorio de referencia](https://finanzasmainupgraded.onrender.com/#directorio) con instituciones, países y enlaces a sus publicaciones. Se puede buscar y actualizar sin iniciar sesión.
 
 Hay una sola aplicación Next desde `/`, con el área financiera en `/finanzas`. Los enlaces antiguos `/react/` y los marcadores `/#historial`, `/#resumen` y otros apartados financieros llevan a `/finanzas`. No se carga ninguna interfaz paralela ni se necesita un script externo de Chart.js.
 
-Los movimientos se actualizan manualmente y cada 30 segundos mientras la página está visible. Los errores de conexión conservan los últimos datos cargados y permiten reintentar. Una sesión inválida oculta los datos y vuelve al acceso. Los tipos de cambio son las referencias configuradas del sistema, no cotizaciones en tiempo real; los importes se almacenan en USD como antes.
+Las herramientas favoritas se comparten entre Inicio y el catálogo y se conservan en la pestaña al recargar. El catálogo y Acerca consultan cotizaciones fechadas de Frankfurter. La rama histórica de semana 11 conserva la práctica con JSONPlaceholder.
+
+Los movimientos se actualizan manualmente y cada 30 segundos mientras la página está visible. Los errores de conexión conservan los últimos datos cargados y permiten reintentar. Una sesión inválida oculta los datos y vuelve al acceso. El registro usa las tasas fijas indicadas en el formulario y guarda el equivalente en centavos de USD. Las cotizaciones externas se consultan por separado.
 
 ## Comprobación y publicación
 
@@ -76,7 +78,7 @@ npm test
 npm run preview:integration
 ```
 
-El servidor de comprobación abre `http://127.0.0.1:3002` con datos locales de prueba y sin acceso a la base de datos. Permite probar acceso, registro de cuenta, alta y borrado de movimientos y estados vacíos o de error.
+El servidor de comprobación abre `http://127.0.0.1:3000` con datos locales de prueba y sin acceso a la base de datos. Permite probar acceso, registro de cuenta, alta y borrado de movimientos y estados vacíos o de error.
 
 El flujo de commit, push a GitHub y despliegue único en Render está descrito en `DEPLOYMENT.md`.
 

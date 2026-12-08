@@ -1,5 +1,7 @@
 # Efectos y ciclo de vida de la interfaz
 
+Este documento y sus capturas describen el hito original. El directorio actual conserva la búsqueda, la consulta cancelable y el temporizador, y presenta instituciones financieras con enlaces oficiales. La [validación de la versión integrada](integracion-next/README.md) describe el recorrido actual.
+
 La aplicación sincroniza recursos externos a React mediante efectos pequeños,
 con dependencias explícitas y una limpieza asociada a cada montaje.
 

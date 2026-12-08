@@ -47,6 +47,8 @@ No usar `npm run auto-push` en este flujo: publica sin esperar validación de la
 
 Referencias: https://render.com/docs/deploys y https://render.com/docs/deploy-hooks
 
+`/api/health` identifica la revisión que responde. `/api/ready` comprueba que se puedan consultar las tablas de cuentas y movimientos, sin leer registros personales. Devuelve 503 cuando falla esa dependencia.
+
 ## Tiempo real (semana 10)
 El build instala también `server/`. El mismo proceso de Express atiende `/ws`; Render termina TLS y el navegador usa WSS. No requiere un segundo servicio ni otro deploy hook. El modo de salas libres de `npm --prefix server start` se enlaza solo a loopback para pruebas locales.
 

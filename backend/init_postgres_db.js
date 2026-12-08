@@ -37,7 +37,7 @@ function getPoolConfig() {
     user: process.env.DB_USER || 'avnadmin',
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'defaultdb',
-    ssl: { rejectUnauthorized: false }
+    ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false }
   };
 }
 

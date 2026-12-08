@@ -32,7 +32,11 @@ export default function FinanceViews(props) {
   if (view === 'historial') return <History {...common} />
   if (view === 'analitica') return <Analytics {...common} />
   if (view === 'resumen') return <Summary {...common} />
-  if (view === 'graficas') return <ChartsLayout />
+  if (view === 'graficas') {
+    const months = groupByMonth(rows)
+    if (!months.length) return <section className="view view-active"><div className="view-header"><h1>Gráficas y Tendencias</h1></div><div className="card reference-post"><p>Registra tu primer movimiento para ver cómo evoluciona tu saldo.</p><a className="btn btn-primary" href="#registrar">Registrar movimiento</a></div></section>
+    return <><ChartsLayout /><details className="card reference-post"><summary>Ver cifras mensuales de las gráficas</summary><div className="table-container"><table className="data-table"><caption>Ingresos, gastos y balance por mes</caption><thead><tr><th>Mes</th><th>Ingresos</th><th>Gastos</th><th>Balance</th></tr></thead><tbody>{months.map(row => <tr key={row.mes}><th scope="row">{row.mes}</th><td>{fmt(row.Ingreso)}</td><td>{fmt(row.Gasto)}</td><td>{fmt(row.Ingreso - row.Gasto)}</td></tr>)}</tbody></table></div></details></>
+  }
   return <Dashboard {...common} />
 }
 
@@ -58,10 +62,15 @@ function Dashboard({ rows, fmt, month, setMonth }) {
   }} />
 }
 
-function Registrar({ currency, refresh, notify }) {
-  const [type, setType] = useState('Ingreso')
-  const [category, setCategory] = useState('Otros')
-  const [date, setDate] = useState(localDate)
+function Registrar({ currency, refresh, notify, movement, onClose }) {
+  // La edición usa el importe contable en USD para conservar cada centavo.
+  const code = movement ? 'USD' : currency
+  const [type, setType] = useState(movement?.tipo ?? 'Ingreso')
+  const [category, setCategory] = useState(() => movement?.tipo === 'Gasto' ? getCategory(movement) : 'Otros')
+  const [date, setDate] = useState(() => movement ? localDate(movement.fecha) : localDate())
+  const prefix = movement?.descripcion.match(/^\[([^\]]+)\]\s*/)?.[0] || ''
+  const originalText = movement?.descripcion.slice(prefix.length) ?? ''
+  const tag = type === 'Gasto' ? `[${category}] ` : ''
   const [busy, setBusy] = useState(false)
   const submit = async e => {
     e.preventDefault()
@@ -70,32 +79,42 @@ function Registrar({ currency, refresh, notify }) {
     const amount = Number(form.elements.namedItem('tx-monto').value)
     const raw = form.elements.namedItem('tx-desc').value.trim()
     if (!Number.isFinite(amount) || amount <= 0 || !raw || !date) { notify('Completa los campos con valores válidos.', 'error'); return }
-    const description = category !== 'Otros' && !raw.startsWith(`[${category}]`) ? `[${category}] ${raw}` : raw
+    const unchanged = movement && raw === originalText && type === movement.tipo && (type === 'Ingreso' || category === getCategory(movement))
+    const description = unchanged ? movement.descripcion : tag + raw
     setBusy(true)
     try {
-      await db.addTransaction({ tipo: type, montoLocal: amount, descripcion: description, fecha: date, currencyCode: currency })
-      form.reset(); setType('Ingreso'); setCategory('Otros'); setDate(localDate())
-      notify('Transacción registrada'); await refresh(); window.location.hash = '#analitica'
+      await db.saveTransaction({ tipo: type, montoLocal: amount, descripcion: description, fecha: date, currencyCode: code }, movement?.id)
+      notify(movement ? 'Movimiento actualizado' : 'Transacción registrada')
+      await refresh()
+      if (movement) onClose()
+      else window.location.hash = '#analitica'
     } catch (e) { notify(`Error al guardar: ${e.message}`, 'error') }
     finally { setBusy(false) }
   }
-  return <RegistrarLayout bindings={{
+  return <RegistrarLayout editing={Boolean(movement)} onCancel={onClose} bindings={{
+    'tx-monto': { defaultValue: movement?.monto },
+    'tx-desc': { defaultValue: originalText, maxLength: Math.max(originalText.length, 255 - tag.length) },
     'form-transaction': { onSubmit: submit, 'aria-busy': busy },
     'btn-type-ingreso': { 'aria-pressed': type === 'Ingreso', onClick: () => setType('Ingreso'), className: `type-btn ${type === 'Ingreso' ? 'active' : ''}` },
     'btn-type-gasto': { 'aria-pressed': type === 'Gasto', onClick: () => setType('Gasto'), className: `type-btn ${type === 'Gasto' ? 'active' : ''}` },
     'tx-tipo': { value: type, readOnly: true },
     'tx-fecha': { value: date, onChange: e => setDate(e.target.value) },
-    'tx-categoria': { value: category, onChange: e => setCategory(e.target.value) },
-  }} content={{ 'tx-currency-symbol': CURRENCIES[currency].symbol }} />
+    'tx-categoria': { disabled: type === 'Ingreso', value: type === 'Ingreso' ? 'Ingresos' : category, onChange: e => setCategory(e.target.value) },
+  }} content={{
+    'tx-currency-symbol': code,
+    'tx-categoria': type === 'Ingreso' ? <option value="Ingresos">Ingresos</option> : [...new Set([...categories, category])].map(name => <option key={name}>{name}</option>),
+    rateNote: <p className="view-subtitle">{code === 'USD' ? 'Importe contable en dólares (USD).' : `Tasa fija de registro: 1 USD = ${CURRENCIES[code].rate} ${code}. El equivalente se guarda en USD, redondeado a centavos.`}</p>,
+  }} />
 }
 
-function History({ rows, fmt, refresh, notify, historySearch: search, setHistorySearch: setSearch }) {
+function History({ rows, fmt, currency, refresh, notify, historySearch: search, setHistorySearch: setSearch }) {
   const [type, setType] = useState('ALL')
   const [selected, setSelected] = useState([])
   const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState(null)
   const settledSearch = useDebouncedValue(search)
   const searching = search !== settledSearch
-  const visible = useMemo(() => filterHistory(rows, settledSearch, type), [rows, settledSearch, type])
+  const visible = useMemo(() => filterHistory(rows, settledSearch, type, currency), [rows, settledSearch, type, currency])
   // Selection is limited to the current visible list and existing records.
   const ids = selected.filter(id => visible.some(row => row.id === id))
   const all = calcMetrics(rows)
@@ -107,7 +126,9 @@ function History({ rows, fmt, refresh, notify, historySearch: search, setHistory
     catch (e) { notify(`Se eliminaron ${removed} de ${ids.length}. ${e.message}`, 'error') }
     finally { setSelected([]); await refresh(); setBusy(false) }
   }
+  if (editing) return <Registrar movement={editing} refresh={refresh} notify={notify} onClose={() => setEditing(null)} />
   return <HistoryLayout bindings={{
+    'btn-edit-selected': { disabled: ids.length !== 1 || busy || searching, onClick: () => setEditing(visible.find(row => row.id === ids[0])) },
     'historial-search': { value: search, onChange: e => { setSearch(e.target.value); setSelected([]) }, 'aria-label': 'Buscar transacciones' },
     'historial-filter-type': { value: type, onChange: e => { setType(e.target.value); setSelected([]) }, 'aria-label': 'Tipo de operación' },
     'btn-delete-selected': { onClick: remove, disabled: !ids.length || busy || searching },
@@ -119,7 +140,7 @@ function History({ rows, fmt, refresh, notify, historySearch: search, setHistory
       <td style={{ textAlign: 'center' }}><input type="checkbox" aria-label={`Seleccionar ${row.descripcion}`} checked={ids.includes(row.id)} disabled={busy} onChange={e => setSelected(e.target.checked ? [...ids, row.id] : ids.filter(id => id !== row.id))} /></td>
       <td>{row.fecha.toLocaleDateString('es-ES')}</td><td>{row.descripcion}</td><td style={{ textAlign: 'center' }}><span className={`badge ${row.tipo === 'Ingreso' ? 'badge-income' : 'badge-expense'}`}>{row.tipo}</span></td>
       <td style={{ textAlign: 'right', fontWeight: 700, color: `var(--color-${row.tipo === 'Ingreso' ? 'income' : 'expense'})` }}>{row.tipo === 'Ingreso' ? '+' : '-'} {fmt(row.monto)}</td>
-    </tr>) : <tr><td colSpan={5} style={{ textAlign: 'center', padding: 40 }}>{rows.length ? 'No se encontraron coincidencias' : 'No hay transacciones registradas aún'} <a href="#registrar">Registrar</a></td></tr>,
+    </tr>) : <tr><td colSpan={5} style={{ textAlign: 'center', padding: 40 }}>{rows.length ? 'Sin coincidencias. Cambia el texto o el filtro de tipo.' : <>Todavía no hay movimientos. <a href="#registrar">Registrar el primero</a></>}</td></tr>,
     'historial-footer-info': searching ? 'Actualizando búsqueda…' : `Mostrando ${visible.length} de ${rows.length} operaciones`,
     'historial-footer-balance': `Balance de lista: ${fmt(calcMetrics(visible).saldoTotal)}`,
   }} />

@@ -11,6 +11,12 @@ export function createMemoryDb() {
     if (sql.startsWith('INSERT INTO transacciones')) {
       const id=++rowId; rows.push({id,usuario_id:args[0],tipo:args[1],monto:args[2],descripcion:args[3],fecha:args[4]}); return [{insertId:id}];
     }
+    if (sql.startsWith('UPDATE transacciones')) {
+      const [tipo, monto, descripcion, fecha, id, owner] = args;
+      const row = rows.find(item => item.id === id && item.usuario_id === owner);
+      if (row) Object.assign(row, { tipo, monto, descripcion, fecha });
+      return [{ affectedRows: row ? 1 : 0 }];
+    }
     if (sql.startsWith('DELETE FROM transacciones')) {
       const index=rows.findIndex(r=>r.id===args[0]&&r.usuario_id===args[1]); if(index>=0)rows.splice(index,1);return [{affectedRows:index>=0?1:0}];
     }

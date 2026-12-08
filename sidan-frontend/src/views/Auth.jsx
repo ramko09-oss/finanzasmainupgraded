@@ -3,7 +3,7 @@ import { auth } from '../api.js'
 import AuthLayout from './AuthLayout.jsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
-export default function Auth({ notify }) {
+export default function Auth({ notify, destination }) {
   const [tab, setTab] = useState('form-login')
   const [busy, setBusy] = useState(false)
   const [email, setEmail] = useState('')
@@ -24,7 +24,7 @@ export default function Auth({ notify }) {
     try {
       if (tab === 'form-login') {
         await auth.login(email, field('login-password'), form.elements.namedItem('login-remember').checked)
-        window.location.hash = '#dashboard'; notify('Sesión iniciada')
+        window.location.hash = '#' + destination; notify('Sesión iniciada')
       } else {
         const registeredEmail = field('reg-email').trim().toLowerCase()
         await auth.register(registeredEmail, field('reg-password'), field('reg-name'))
@@ -42,5 +42,5 @@ export default function Auth({ notify }) {
     'carousel-pause': { onClick: () => setPaused(value => !value), 'aria-pressed': paused },
     'carousel-track': { style: { transform: `translateX(-${slide * 100}%)` }, onTouchStart: e => { e.currentTarget.dataset.touch = e.changedTouches[0].screenX }, onTouchEnd: e => { const delta = Number(e.currentTarget.dataset.touch) - e.changedTouches[0].screenX; if (Math.abs(delta) > 50) setSlide(index => (index + (delta > 0 ? 1 : 4)) % 5) } },
     'carousel-prev': { onClick: () => setSlide(index => (index + 4) % 5) }, 'carousel-next': { onClick: () => setSlide(index => (index + 1) % 5) },
-  }} content={{ 'carousel-pause': paused ? 'Reanudar imágenes' : 'Pausar imágenes', 'auth-title-text': tab === 'form-login' ? 'Iniciar sesión' : 'Crear cuenta', subtitle: tab === 'form-login' ? 'Ingresa a tu panel financiero en SIDAN' : 'Comienza a gestionar tus finanzas con SIDAN' }} />
+  }} content={{ 'carousel-pause': paused ? 'Reanudar imágenes' : 'Pausar imágenes', 'auth-title-text': tab === 'form-login' ? 'Iniciar sesión' : 'Crear cuenta', subtitle: tab === 'form-login' ? 'Ingresa a tu panel financiero en SIDAA' : 'Comienza a gestionar tus finanzas con SIDAA' }} />
 }

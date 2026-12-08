@@ -10,7 +10,7 @@ export default function HomePage(){
       <Image className="site-hero-image" src={hero} alt="SIDAA Finanzas" priority sizes="(max-width: 700px) 90vw, 544px" />
     </section>
     <section className="experience-grid" aria-label="Funciones de la plataforma">
-      <article className="card experience-card"><h2>Balance mensual</h2><p>Compara los ingresos y gastos de cada mes y consulta el saldo disponible.</p><FavoriteButton /><Link className="btn" href="/finanzas#resumen">Consultar mi balance</Link></article>
+      <article className="card experience-card"><h2>Balance mensual</h2><p>Compara los ingresos y gastos de cada mes y consulta el saldo disponible.</p><FavoriteButton id="resumen" /><Link className="btn" href="/finanzas#resumen">Consultar mi balance</Link></article>
       <article className="card experience-card"><h2>Registro diario</h2><p>Guarda cada operación con su importe, fecha y categoría.</p><Link className="btn" href="/finanzas#registrar">Registrar movimiento</Link></article>
       <article className="card experience-card"><h2>Historial ordenado</h2><p>Encuentra movimientos por concepto, fecha o importe.</p><Link className="btn" href="/finanzas#historial">Revisar historial</Link></article>
     </section>

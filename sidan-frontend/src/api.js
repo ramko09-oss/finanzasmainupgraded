@@ -45,14 +45,14 @@ export async function fetchAPI(endpoint, options = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    if (response.status === 401 || response.status === 403) {
+    if (token && token === getToken() && (response.status === 401 || response.status === 403)) {
       // Token expirado o inválido
       sessionStorage.removeItem('finanzas_jwt');
       sessionStorage.removeItem('finanzas_user');
       localStorage.removeItem('finanzas_jwt');
       localStorage.removeItem('finanzas_user');
       window.dispatchEvent(new Event('finanzas:session'));
-      if (redirectOnAuthError) window.location.hash = '#auth';
+      if (redirectOnAuthError && !window.location.hash) window.location.hash = '#auth';
     }
     const error = new Error(data.error || 'Error en la petición');
     error.status = response.status;
@@ -124,12 +124,16 @@ export const db = {
     return normalizeTransactions(data);
   },
 
-  async addTransaction({ tipo, montoLocal, descripcion, fecha, currencyCode }) {
+  async addTransaction(movement) {
+    return db.saveTransaction(movement);
+  },
+
+  async saveTransaction({ tipo, montoLocal, descripcion, fecha, currencyCode }, id) {
     const currency = CURRENCIES[currencyCode] ?? CURRENCIES["USD"];
     const montoUsd = montoLocal / currency.rate;
 
-    return fetchAPI('/api/transactions', {
-      method: 'POST',
+    return fetchAPI(id ? `/api/transactions/${id}` : '/api/transactions', {
+      method: id ? 'PUT' : 'POST',
       body: JSON.stringify({
         tipo,
         monto: montoUsd,
@@ -206,7 +210,9 @@ export function calcHealthStatus(ingresos, gastos) {
   const balance = ingresos - gastos;
   const savingsRate = ingresos > 0 ? (balance / ingresos) * 100 : (gastos > 0 ? -100 : 0);
 
-  if (ingresos === 0 && gastos > 0) {
+  if (ingresos === 0 && gastos === 0) {
+    return { icon: '·', text: 'Sin movimientos', msg: 'Registra un ingreso o gasto para ver el balance del mes.', color: 'neutral', savingsRate };
+  } else if (ingresos === 0 && gastos > 0) {
     return { icon: "🚨", text: "Solo gastos", msg: "Solo registraste gastos.", color: "danger", savingsRate };
   } else if (savingsRate >= 20) {
     return { icon: "✅", text: "Excelente", msg: "¡Estás ahorrando bien!", color: "good", savingsRate };

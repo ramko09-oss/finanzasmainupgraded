@@ -18,7 +18,7 @@ export default function ExperienceCard({ item, favorite, onToggleFavorite, onSel
     {item.imageUrl ? <img src={item.imageUrl} alt="" width="320" height="180" loading="lazy" /> : <div className="experience-symbol" aria-hidden="true">{item.category === 'registro' ? '+' : item.category === 'análisis' ? '↗' : '≡'}</div>}
     <p className="experience-category">{item.category}</p>
     <h2>{item.title}</h2><p>{item.description}</p>
-    <p className="experience-rating">{item.rating === undefined ? 'Sin valoraciones publicadas' : <span aria-label={`Valoración: ${item.rating} de 5`}>{item.rating}/5</span>}</p>
+    {item.rating !== undefined && <p className="experience-rating" aria-label={`Valoración: ${item.rating} de 5`}>{item.rating}/5</p>}
     <div className="experience-actions">
       <motion.button className="btn" type="button" aria-pressed={favorite}
         whileTap={reduced ? {} : { scale: .97 }} onClick={() => onToggleFavorite(item.id)}>

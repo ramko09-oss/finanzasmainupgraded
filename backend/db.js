@@ -20,9 +20,9 @@ if (isPostgres) {
       poolConfig = {
         host: parsed.hostname,
         port: parseInt(parsed.port) || 5432,
-        user: parsed.username,
+        user: decodeURIComponent(parsed.username),
         password: decodeURIComponent(parsed.password),
-        database: parsed.pathname.replace(/^\//, '') || 'defaultdb',
+        database: decodeURIComponent(parsed.pathname.slice(1)) || 'defaultdb',
         ssl: {
           rejectUnauthorized: false
         }
@@ -44,7 +44,8 @@ if (isPostgres) {
     };
   }
 
-  const pool = new Pool(poolConfig);
+  const pool = new Pool({ ...poolConfig, connectionTimeoutMillis: 8000, query_timeout: 10000 });
+  pool.on('error', error => console.error('Conexión inactiva interrumpida:', error.code || error.name));
 
   // Wrapper de compatibilidad con interfaz mysql2: db.execute(sql, params) -> [rows, fields]
   db = {

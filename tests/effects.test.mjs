@@ -87,14 +87,14 @@ test('UserList muestra carga, datos externos y aborta las peticiones de sus mont
   const f = fixture();
   try {
     await f.render(React.createElement(UserList));
-    assert.match(f.container.textContent, /Cargando usuarios/);
+    assert.match(f.container.textContent, /Cargando instituciones/);
     assert.equal(requests[0].options.signal.aborted, true);
     const request = requests.at(-1);
-    assert.equal(request.url, 'https://jsonplaceholder.typicode.com/users');
+    assert.equal(request.url, '/referencias/entidades');
     assert.equal(request.options.credentials, 'omit');
-    await act(async () => request.resolve({ ok: true, json: async () => [{ id: 1, name: 'Referencia', email: 'test@example.invalid' }] }));
+    await act(async () => request.resolve({ ok: true, json: async () => [{ key: 'REF', name: 'Referencia', country: 'Perú', url: 'https://example.org/' }] }));
     assert.match(f.container.textContent, /Referencia/);
-    assert.doesNotMatch(f.container.textContent, /Cargando usuarios/);
+    assert.doesNotMatch(f.container.textContent, /Cargando instituciones/);
   } finally { await f.dispose(); }
   assert.ok(requests.every(request => request.options.signal.aborted));
 });

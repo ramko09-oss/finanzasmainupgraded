@@ -3,20 +3,18 @@ import UserList from '../components/UserList.jsx'
 import Timer from '../components/Timer.tsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
-export default function DirectoryView({ width, height, signedIn = false }) {
-  const [visible, setVisible] = useState(true)
-  const [showTimer, setShowTimer] = useState(true)
+export default function DirectoryView({ signedIn = false }) {
   const [requestKey, setRequestKey] = useState(0)
-  const [seconds, setSeconds] = useState(0)
-  const [source, setSource] = useState({ status: 'loading', total: 0, visible: 0 })
-  const stateLabel = !visible ? 'oculto' : source.status === 'loading' ? 'cargando' : source.status === 'error' ? 'sin conexión' : `${source.visible} de ${source.total} usuarios`
-  useDocumentTitle(`Directorio · ${stateLabel} · ${showTimer ? `${seconds}s` : 'tiempo detenido'} · ${width}px | SIDAA Finanzas`)
-  return <section className="view view-active directory-view" aria-label="Directorio externo">
-    <div className="view-header"><div><h1>Directorio de referencia</h1><p className="view-subtitle">Consulta una fuente pública externa desde SIDAA.</p></div><a className="btn btn-sm" href={signedIn ? '#dashboard' : '#auth'}>{signedIn ? 'Volver al dashboard' : 'Iniciar sesión'}</a></div>
-    <div className="card directory-controls">
-      <div className="directory-toolbar"><button className="btn btn-primary" onClick={() => setVisible(value => !value)}>{visible ? 'Ocultar directorio' : 'Mostrar directorio'}</button><button className="btn" disabled={!visible || source.status === 'loading'} onClick={() => setRequestKey(value => value + 1)}>Recargar usuarios</button><button className="btn" onClick={() => setShowTimer(value => !value)}>{showTimer ? 'Ocultar tiempo' : 'Mostrar tiempo'}</button></div>
-      <div className="directory-meta">{showTimer && <Timer onTick={setSeconds} />}<span>{width < 768 ? 'Vista compacta' : 'Vista amplia'} · {width} × {height} px</span></div>
+  const [showTimer, setShowTimer] = useState(false)
+  useDocumentTitle('Directorio de referencia | SIDAA Finanzas')
+  return <section className="view view-active directory-view" aria-label="Directorio financiero">
+    <div className="view-header"><div><h1>Directorio de referencia</h1><p className="view-subtitle">Busca un banco central u organismo y abre la página donde publica sus datos.</p></div>
+      <a className="btn btn-sm" href={signedIn ? '#dashboard' : '#auth'}>{signedIn ? 'Volver al dashboard' : 'Iniciar sesión'}</a>
     </div>
-    <div className="card directory-content">{visible ? <UserList key={requestKey} onStateChange={setSource} /> : <p role="status">El directorio está oculto. Puedes volver a mostrarlo cuando lo necesites.</p>}</div>
+    <div className="card directory-content"><UserList requestKey={requestKey} />
+      <div className="directory-toolbar"><button className="btn" onClick={() => setRequestKey(value => value + 1)}>Actualizar directorio</button>
+        <button className="btn" aria-pressed={showTimer} onClick={() => setShowTimer(value => !value)}>{showTimer ? 'Ocultar tiempo' : 'Mostrar tiempo de consulta'}</button>{showTimer && <Timer />}
+      </div>
+    </div>
   </section>
 }

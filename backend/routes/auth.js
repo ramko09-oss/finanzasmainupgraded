@@ -21,6 +21,9 @@ router.post('/register', async (req, res) => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanUsername = username.trim();
 
+    if (cleanUsername.length > 100 || cleanEmail.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: 'Revisa el nombre y el correo electrónico.' });
+    }
     if (password.length < 6) {
       return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' });
     }
@@ -47,8 +50,9 @@ router.post('/register', async (req, res) => {
       email: cleanEmail
     });
   } catch (error) {
+    if (error.code === '23505' || error.code === 'ER_DUP_ENTRY') return res.status(400).json({ error: 'El correo electrónico ya está registrado' });
     console.error('Error en registro:', error);
-    res.status(500).json({ error: 'Error interno del servidor al procesar el registro' });
+    res.status(503).json({ error: 'El registro está temporalmente fuera de servicio. Vuelve a intentarlo en unos minutos.' });
   }
 });
 
@@ -94,7 +98,7 @@ router.post('/login', async (req, res) => {
     });
   } catch (error) {
     console.error('Error en login:', error);
-    res.status(500).json({ error: 'Error interno del servidor al iniciar sesión' });
+    res.status(503).json({ error: 'El acceso a las cuentas está temporalmente fuera de servicio. Vuelve a intentarlo en unos minutos.' });
   }
 });
 

@@ -12,6 +12,11 @@ test('Autorización y recuperación con rutas reales y base aislada', async t =>
   const db = { async execute(sql, args) {
     if (fail) throw new Error('isolated unavailable database');
     if (sql.startsWith('SELECT')) return [rows.filter(row => row.usuario_id === args[0])];
+    if (sql.startsWith('UPDATE')) {
+      const row = rows.find(item => item.id === args[4] && item.usuario_id === args[5]);
+      if (row) Object.assign(row, { tipo: args[0], monto: args[1], descripcion: args[2], fecha: args[3] });
+      return [{ affectedRows: row ? 1 : 0 }];
+    }
     if (sql.startsWith('DELETE')) {
       const index = rows.findIndex(row => row.id === args[0] && row.usuario_id === args[1]);
       if (index >= 0) rows.splice(index, 1);
@@ -42,8 +47,15 @@ test('Autorización y recuperación con rutas reales y base aislada', async t =>
     assert.equal((await send(token, '/2', 'DELETE')).status, 404);
     assert.ok(rows.some(row => row.id === 2));
   });
+  await t.test('editar corrige solo el movimiento propio y redondea a centavos', async () => {
+    const body = { tipo: 'Gasto', monto: 3.157, descripcion: 'Pasaje', fecha: '2026-12-01' };
+    assert.equal((await send(token, '/2', 'PUT', body)).status, 404);
+    assert.equal(rows[1].monto, 80);
+    assert.equal((await send(token, '/1', 'PUT', body)).status, 200);
+    assert.equal(rows[0].monto, 3.16);
+  });
   await t.test('rechaza importes y fechas inválidos antes de tocar la base', async () => {
-    for (const [monto, fecha] of [[-10,'2026-12-04'], ['3abc','2026-12-04'], [10,'2026-02-31']]) {
+    for (const [monto, fecha] of [[0.002,'2026-12-04'], [100000000,'2026-12-04'], [-10,'2026-12-04'], ['3abc','2026-12-04'], [10,'2026-02-31']]) {
       assert.equal((await send(token, '', 'POST', { tipo: 'Ingreso', monto, descripcion: 'Prueba', fecha })).status, 400);
     }
   });

@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { attachRealtime } from '../server/realtime.js';
 import express from 'express';
@@ -14,7 +15,7 @@ dotenv.config();
 
 const app = express();
 const server = createServer(app);
-const jwtSecret = process.env.JWT_SECRET || 'tu_secreto_super_seguro_cambiar_en_produccion';
+const jwtSecret = process.env.JWT_SECRET || randomBytes(48).toString('hex');
 const authenticateToken = createAuthenticateToken(jwtSecret);
 const authRoutes = createAuthRouter({ db, authenticateToken, jwtSecret });
 const frontend = await createNextFrontend({ dev: process.env.NEXT_DEV === '1' });
@@ -35,6 +36,19 @@ app.use('/api/transactions', transactionRoutes);
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', commit: process.env.RENDER_GIT_COMMIT || null, message: 'API Finanzas corriendo', environment: process.env.NODE_ENV || 'development' });
+});
+
+app.get('/api/ready', async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    // Check both relations and their required columns without accessing account records.
+    await db.execute('SELECT u.email, t.monto FROM usuarios u JOIN transacciones t ON t.usuario_id = u.id WHERE 1 = 0');
+    res.json({ status: 'ok', database: 'available' });
+  } catch (error) {
+    const code = error.code || error.cause?.code;
+    const reasons = { ENOTFOUND: 'dns', EAI_AGAIN: 'dns', ECONNREFUSED: 'connection', ETIMEDOUT: 'connection', '28P01': 'authentication', '3D000': 'database', '42P01': 'schema', '42703': 'schema' };
+    res.status(503).json({ status: 'unavailable', database: reasons[code] || 'unavailable' });
+  }
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));

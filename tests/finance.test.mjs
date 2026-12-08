@@ -20,6 +20,7 @@ test('la búsqueda del historial combina tipo, concepto y fecha sin modificar lo
   assert.deepEqual(filterHistory(rows, 'autobús', 'Gasto').map(t => t.id), [2]);
   assert.deepEqual(filterHistory(rows, '2026-01-01', 'ALL').map(t => t.id), [1]);
   assert.equal(filterHistory(rows, 'salario', 'Gasto').length, 0);
+  assert.deepEqual(filterHistory(rows, 'S/37.20', 'ALL', 'PEN').map(t => t.id), [2]);
   assert.equal(rows.length, 3);
 });
 test('los filtros analíticos comparan importes en la moneda seleccionada e interpretan categorías existentes', () => {

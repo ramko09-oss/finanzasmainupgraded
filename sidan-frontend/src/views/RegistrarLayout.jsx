@@ -1,15 +1,15 @@
 // Estructura visual original; React controla datos, eventos y navegación.
-export default function RegistrarLayout({ bindings = {}, content = {} }) {
+export default function RegistrarLayout({ bindings = {}, content = {}, editing = false, onCancel }) {
 return (
 <section id="view-registrar" className="view view-active" {...bindings["view-registrar"]}>
 {content["view-registrar"] ?? <>
 <div className="view-header">
 <div >
 <h1 >
-{"Registrar Transacción"}
+{editing ? "Editar movimiento" : "Registrar Transacción"}
 </h1>
 <p className="view-subtitle">
-{"Añade un ingreso o gasto a tu registro contable"}
+{editing ? "Corrige los datos y guarda los cambios en tu historial." : "Añade un ingreso o gasto a tu registro contable."}
 </p>
 </div>
 </div>
@@ -81,6 +81,7 @@ return (
 <input type="date" id="tx-fecha" required className="input-lg" {...bindings["tx-fecha"]} />
 </div>
 </div>
+{content.rateNote}
 <div className="form-group">
 <label htmlFor="tx-categoria">
 {"Categoría"}
@@ -130,8 +131,9 @@ return (
 <input type="text" id="tx-desc" placeholder="Ej. Almuerzo ejecutivo, Pago de alquiler, Combustible" required className="input-lg" {...bindings["tx-desc"]} />
 </div>
 <button type="submit" className="btn btn-primary btn-block btn-lg mt-2" disabled={bindings["form-transaction"]?.["aria-busy"]}>
-{"Guardar Transacción"}
+{editing ? "Guardar cambios" : "Guardar Transacción"}
 </button>
+{editing && <button type="button" className="btn" disabled={bindings["form-transaction"]?.["aria-busy"]} onClick={onCancel}>Cancelar edición</button>}
 </>}
 </form>
 </div>

@@ -13,6 +13,10 @@ La versión integrada utiliza React + Next.js 15 con el mismo diseño y los mism
 
 Inicio `/`, Acerca `/about` y Mis finanzas `/finanzas` son rutas de la misma aplicación. Express registra primero la API; Next atiende las páginas. `/ws` usa el mismo servidor HTTP y WSS en Render. La base y los contratos financieros no cambian. Vite no sirve otra aplicación: permanece como dependencia de pruebas e inspector local.
 
+## Funciones actuales
+
+El producto consulta Frankfurter para mostrar cotizaciones con fecha en Acerca y en el catálogo paginado, y enlaza las publicaciones de las instituciones del directorio. La práctica literal con JSONPlaceholder sigue disponible en el [hito de semana 11](../semana-11/README.md). El historial permite corregir movimientos y comunica los cambios a las demás sesiones de la cuenta. Los favoritos de herramientas se conservan durante la pestaña y pueden filtrarse en Herramientas. Ejecutar `npm run check:integration` con el servidor de integración iniciado para probar esta versión. La [prueba de navegador del producto](producto-navegador.json) y la [comprobación con PostgreSQL local](producto-postgresql.json) registran la revisión posterior. Las capturas y mediciones enlazadas más abajo pertenecen a sus fechas y commits originales.
+
 ## Ajustes necesarios al integrar
 
 - Encabezado compartido y posiciones adaptables de la navegación; el acceso no tapa la navegación global. Se eliminan selectores de tema duplicados en móvil y acceso.

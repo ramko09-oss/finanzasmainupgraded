@@ -7,6 +7,8 @@ await fs.mkdir(folder,{recursive:true});
 const browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[],checks=[];
 page.on('pageerror',error=>errors.push(error.message));
 try {
+  const ready=await page.request.get(base+'/api/ready');
+  const database=await ready.json();
   const health=await (await page.request.get(base+'/api/health')).json();expect(health.status).toBe('ok');expect(health.commit).toBe(expected);
   for(const route of ['','about','finanzas']) {
     const response=await page.goto(base+'/'+route,{timeout:60000});expect(response.status()).toBe(200);
@@ -18,7 +20,10 @@ try {
   }
   await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:path.join(folder,'publico-finanzas-movil.png'),fullPage:true});
   await page.goto(base+'/#directorio');await expect(page).toHaveURL(/\/finanzas#directorio/);await expect(page.getByRole('heading',{name:'Directorio de referencia'})).toBeVisible();
+  const search=page.getByRole('searchbox');await search.fill('mexico');await expect(page.locator('.directory-users')).toContainText('México');
+  for(const n of [1,2]) {const response=await page.request.get(base+'/referencias/tasas/'+n);expect(response.status()).toBe(200);const data=await response.json();expect(data.page).toBe(n);expect(data.items.length).toBe(6);}
   expect(errors).toEqual([]);
-  await fs.writeFile(path.join(folder,'resultado-next.json'),JSON.stringify({date:new Date().toISOString(),expectedCommit:expected,health,checks,nextAssets:true,legacyBookmark:true,mobileNoOverflow:true,browserErrors:errors,scope:'Comprobación pública de solo lectura. La respuesta del servicio confirma el SHA servido; no se consultó el panel privado de Render ni se escribieron movimientos.'},null,2));
-  console.log('SHA exacto servido por Render; Inicio, Acerca, acceso financiero y marcador anterior comprobados.');
+  await fs.writeFile(path.join(folder,'resultado-next.json'),JSON.stringify({date:new Date().toISOString(),expectedCommit:expected,health,database,readinessStatus:ready.status(),checks,nextAssets:true,legacyBookmark:true,mobileNoOverflow:true,browserErrors:errors,scope:'Comprobación pública de solo lectura. La respuesta del servicio confirma el SHA servido; no se consultó el panel privado de Render ni se escribieron movimientos.'},null,2));
+  console.log('Render sirve el SHA publicado. Rutas públicas, catálogo y directorio comprobados. Base de datos:',ready.status(),database.database);
+  expect(ready.status(),'Disponibilidad de cuentas y movimientos').toBe(200);
 }finally{await browser.close();}
