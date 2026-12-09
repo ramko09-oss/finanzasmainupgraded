@@ -1,0 +1,34 @@
+{
+  "measuredAt": "2026-12-09T15:37:31.012Z",
+  "browser": "157.0.8103.51",
+  "route": "/finanzas#historial",
+  "environment": "Build de producción local, base aislada, Chrome de escritorio, CPU x4",
+  "method": "web-vitals onINP, 3 visitas nuevas. Clic en búsqueda, escritura de Movimiento y salida con Tab.",
+  "scope": "Medición de laboratorio con un movimiento. Sin muestra de usuarios reales ni comparación anterior de INP.",
+  "samples": [
+    {
+      "run": 1,
+      "ms": 32,
+      "events": [
+        "keydown",
+        "keypress"
+      ]
+    },
+    {
+      "run": 2,
+      "ms": 32,
+      "events": [
+        "pointerdown",
+        "pointerdown"
+      ]
+    },
+    {
+      "run": 3,
+      "ms": 40,
+      "events": [
+        "keydown",
+        "keypress"
+      ]
+    }
+  ]
+}

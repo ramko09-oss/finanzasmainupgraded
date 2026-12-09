@@ -7,9 +7,9 @@ Abrir primero el informe de cada semana y después su evidencia. Se preserva la 
 | Entrega | Rama / commit de implementación | Documento principal |
 |---|---|---|
 | Mejoras prioritarias | `main`, `3a43b344d7ee8e6fc134edba1f78f35009c1e6c9` | [Informe, 2 páginas](../mejoras-prioritarias/Informe_Mejoras_Prioritarias.pdf) |
-| Semana 9 | `codex/semana-09`, `25f5aeabe597d91623ae5160e28994b60f1c204b` | [Informe, 2 páginas](../semana-09/Informe_Semana_09.pdf) |
-| Semana 10 | `codex/semana-10`, `68f5aff940e70490aed7dba401148a7993a9d0da` | [Informe, 3 páginas](../semana-10/Informe_Semana_10.pdf) |
-| Semana 11 | `feature/week11-tanstack-query` y `codex/semana-11`, `aab58ab7c915bb66525ed42f92d5a27c352e13cb` | [Informe, 4 páginas](../semana-11/Informe_Semana_11.pdf) |
+| Semana 9 | `semana-09-typescript`, `25f5aeabe597d91623ae5160e28994b60f1c204b` | [Informe, 2 páginas](../semana-09/Informe_Semana_09.pdf) |
+| Semana 10 | `semana-10-context`, `68f5aff940e70490aed7dba401148a7993a9d0da` | [Informe, 3 páginas](../semana-10/Informe_Semana_10.pdf) |
+| Semana 11 | `feature/week11-tanstack-query` y `semana-11-zustand`, `aab58ab7c915bb66525ed42f92d5a27c352e13cb` | [Informe, 4 páginas](../semana-11/Informe_Semana_11.pdf) |
 | Semana 12 | `semana-12-nextjs`; base `3e63cb6`, mejora `ef8cb9f` (también `mejora-performance`) | [Ficha, 1 página](../semana-12/Ficha_Arquitectura_Semana_12.pdf) y [laboratorio, 4 páginas](../semana-12/Informe_Laboratorio_Semana_12.pdf) |
 
 - [Aplicación pública](https://finanzasmainupgraded.onrender.com/): React + Next.js 15 en `/`, `/about` y `/finanzas`, rama `main`.
@@ -61,6 +61,8 @@ Registro previo a la integración Next: la mejora del filtro con espera de 180 m
 3. **Práctica DOCX 12:** imagen/fuentes optimizadas, espacio reservado y debounce de búsqueda. LCP/CLS mejoran en el escenario medido; no se presenta TBT como INP.
 4. **Evidencia:** [Inicio](../semana-12/evidencias/inicio-escritorio.png), [Acerca](../semana-12/evidencias/about-escritorio.png), [móvil](../semana-12/evidencias/inicio-movil.png), [comparación](../semana-12/evidencias/comparacion.json), [Components](../semana-12/evidencias/devtools-components.png), [Profiler](../semana-12/evidencias/devtools-profiler.png), [toma](../semana-12/evidencias/demostracion-semana-12.webm).
 5. **Reproducir y explicar:** [README](../semana-12/README.md). No mezclar Lighthouse de producción con tiempos de Profiler en desarrollo.
+
+**Comprobación posterior en la web integrada.** [Valoraciones por cuenta y recorrido financiero](../integracion-next/evidencias/revision-producto.json) y [tres mediciones de INP en el historial](../semana-12/evidencias/inp-historial.json).
 
 ## 7. Correspondencia con los 16 archivos recibidos
 

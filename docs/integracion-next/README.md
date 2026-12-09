@@ -27,6 +27,10 @@ El producto consulta Frankfurter para mostrar cotizaciones con fecha en Acerca y
 - El título dinámico de las finanzas ya no sobrescribe la metadata de Acerca al salir; se comprobó la navegación cliente además de las cargas directas.
 - El modo de desarrollo comparte API, Next y WebSocket; su canal HMR se deriva al manejador de Next.
 
+## Revisión de la web integrada
+
+La revisión de diciembre comprobó registro, movimientos, dos sesiones, filtros, recuperación de cotizaciones y navegación con teclado. Las tarjetas permiten valorar una herramienta y borrar su puntuación. La prueba cubre la recarga y el cambio de cuenta en la misma pestaña. [Resultados del recorrido completo](evidencias/revision-producto.json) y [tiempos de interacción del historial](../semana-12/evidencias/inp-historial.json).
+
 ## Evidencias de la versión integrada
 
 - [Prueba conjunta de navegador](evidencias/aceptacion.json): registro, acceso, movimiento, filtros, borrado, dos sesiones, tema, modal, API, recuperación, ocho tamaños/vistas y salida.

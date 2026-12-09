@@ -1,7 +1,9 @@
 # Semana 9 — TypeScript y microinteracciones
 
 ## Producto integrado
-La vista **Herramientas** muestra tres funciones reales: registro diario, balance mensual y consulta de movimientos. Se conserva la aplicación única y su estilo. La guía permite adaptar el modelo al proyecto: `Experience` usa categorías financieras, rutas de las herramientas e imagen/valoración opcionales. No se inventan valoraciones de clientes: la interfaz informa cuando no están disponibles.
+En la versión integrada, cada tarjeta permite elegir y borrar una valoración personal del 1 al 5. Se conserva al recargar la pestaña y cada cuenta tiene sus propias puntuaciones. [Prueba de teclado, recarga y cambio de cuenta](../integracion-next/evidencias/revision-producto.json).
+
+En el hito original, la vista **Herramientas** muestra tres funciones reales: registro diario, balance mensual y consulta de movimientos. Se conserva la aplicación única y su estilo. La guía permite adaptar el modelo al proyecto: `Experience` usa categorías financieras, rutas de las herramientas e imagen/valoración opcionales. En ese hito las tarjetas solo mostraban la puntuación cuando estaba disponible.
 
 `ExperienceCard.tsx` define props, callback opcional y favoritos; `useFavorites.ts` tipa la colección de identificadores. `Card.jsx` y `Timer.jsx`, ya usados por la aplicación, se migraron a TSX. La migración es progresiva: los módulos anteriores en JS siguen operando, sin afirmar que toda la aplicación está tipada. `npm --prefix sidan-frontend run typecheck` ejecuta el control real; el build también lo exige.
 
@@ -25,4 +27,4 @@ La entrada permite reconocer las opciones disponibles; el tap confirma la pulsac
 ## Exposición del equipo (8–10 minutos)
 Se entrega una toma funcional para apoyar la exposición. No sustituye la grabación personal del equipo: 1) contexto y vista, 2) modelo y errores detectables, 3) props/favoritos, 4) Motion y reducido, 5) modal/teclado, 6) pruebas y límites. Cada integrante puede explicar aproximadamente 1:20–1:30 y mostrar la evidencia correspondiente.
 
-Versión verificable: rama `codex/semana-09`, commit `25f5aea`. Integrada en main.
+Versión verificable: rama `semana-09-typescript`, commit `25f5aea`. Integrada en main.

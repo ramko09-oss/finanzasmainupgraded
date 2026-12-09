@@ -45,4 +45,4 @@ HTTP responde a peticiones; WebSocket mantiene un canal bidireccional. Context d
 6. Limpieza, reconexión, límites y pruebas (1:20).
 Las tomas adjuntas apoyan el recorrido; la identificación y explicación de los integrantes deben grabarse por el equipo.
 
-Versión Context conservada: rama `codex/semana-10`, commit `68f5aff`.
+Versión Context conservada: rama `semana-10-context`, commit `68f5aff`.

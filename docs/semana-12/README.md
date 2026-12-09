@@ -13,7 +13,9 @@ La rama `semana-12-nextjs` reutiliza `sidan-frontend`, sus estilos, componentes 
 
 `src/app/layout.tsx` conserva html/body y comparte header, navegación y footer mediante children. Las páginas y el layout son Server Components; FavoriteButton usa `use client`, estado y eventos. Providers contiene QueryClient y sincronización de tema; FinanceApplication carga el flujo interactivo preexistente. La hidratación del tema se ejecuta en el navegador para evitar diferencias entre servidor y cliente.
 
-About es asíncrona y llama a `getReferencePost`: consulta real a `https://jsonplaceholder.typicode.com/posts/1`, valida HTTP y estructura, limita la espera a 8 segundos y declara `next: { revalidate: 3600 }`. Un fallo muestra un mensaje comprensible sin bloquear las finanzas. Pruebas con errores HTTP, JSON y red en `prueba-api.txt`. La API de Metadata define título y descripción por ruta y permite que Next gestione las etiquetas sin duplicar head.
+En el hito original, About es asíncrona y llama a `getReferencePost`: consulta real a `https://jsonplaceholder.typicode.com/posts/1`, valida HTTP y estructura, limita la espera a 8 segundos y declara `next: { revalidate: 3600 }`. Un fallo muestra un mensaje comprensible sin bloquear las finanzas. Pruebas con errores HTTP, JSON y red en `prueba-api.txt`. La API de Metadata define título y descripción por ruta y permite que Next gestione las etiquetas sin duplicar head.
+
+En la web financiera actual, Acerca y Herramientas consultan tipos de cambio de Frankfurter. JSONPlaceholder se puede revisar en la rama de la práctica.
 
 ## Instalación y reproducción del hito
 Node usado: 24.19.0; npm: 11.17.0. Usar una carpeta de trabajo sin cambios pendientes.
@@ -43,6 +45,10 @@ Se midió build de producción, Chrome 157.0.0.0 y Lighthouse 13.7.0, Mobile, ra
 La línea base válida corresponde al commit `3e63cb6`: PNG original, dimensiones no reservadas y fuente local descubierta desde CSS. La versión optimizada usa WebP, `next/image` con tamaño intrínseco, `sizes` y prioridad para la imagen inicialmente visible; `next/font/local` precarga Inter con ajuste de fuente de respaldo. No se aplica carga diferida al recurso principal visible porque retrasaría su aparición. Se mantienen estilos y contenidos comparables. Los promedios exactos están en `comparacion.json`.
 
 La práctica DOCX complementaria se atiende con debounce de 180 ms en la búsqueda del historial y cálculo memoizado de la lista: el campo responde inmediatamente y agrupa el filtrado. Durante la espera no permite borrar una selección antigua. Se comprobó la entrada, el mensaje de actualización y el resultado final. No se afirma haber medido una mejora de INP: Lighthouse entrega TBT y estas métricas no son equivalentes. Se registran mejoras de LCP y CLS; la estabilidad inicial ya era buena y su cambio absoluto es pequeño.
+
+## Tiempo de respuesta del historial
+
+En la versión integrada se midió el tiempo hasta la siguiente actualización visual al hacer clic en el filtro, escribir «Movimiento» y salir con Tab. Se usó Chrome con CPU ×4 y una base aislada con un movimiento. El INP de las tres visitas fue **32, 32 y 40 ms**. Estas sesiones de laboratorio describen el recorrido probado. Para comparar la mejora de INP haría falta repetir el mismo recorrido en la versión anterior. [Mediciones por visita](evidencias/inp-historial.json). El recorrido se ejecuta con el servidor de prueba de la versión integrada y `npm run check:integration`.
 
 ## React DevTools
 Se usó React DevTools Inline 8, la herramienta real de React, para inspeccionar la aplicación Next en desarrollo en el puerto 3004. Components muestra FavoriteButton con props vacías y un estado booleano. Profiler registra dos commits al activar y desactivar el favorito, señalando FavoriteButton como causa. La captura y el texto conservan la duración observada; no se equipara a INP ni a tiempos de producción. No se añadió memoización al botón: no se observó una repetición que la justificara. El memo del historial evita recalcular una lista mientras el texto aún no se ha estabilizado.

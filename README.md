@@ -67,7 +67,7 @@ La inicialización se necesita para preparar las tablas de una base nueva; no se
 
 Hay una sola aplicación Next desde `/`, con el área financiera en `/finanzas`. Los enlaces antiguos `/react/` y los marcadores `/#historial`, `/#resumen` y otros apartados financieros llevan a `/finanzas`. No se carga ninguna interfaz paralela ni se necesita un script externo de Chart.js.
 
-Las herramientas favoritas se comparten entre Inicio y el catálogo y se conservan en la pestaña al recargar. El catálogo y Acerca consultan cotizaciones fechadas de Frankfurter. La rama histórica de semana 11 conserva la práctica con JSONPlaceholder.
+En Herramientas puedes valorar cada opción de 1 a 5 o quitar la puntuación. La valoración se conserva para tu cuenta al recargar esa pestaña. Las herramientas favoritas se comparten entre Inicio y el catálogo y se conservan en la pestaña al recargar. El catálogo y Acerca consultan cotizaciones fechadas de Frankfurter. La rama histórica de semana 11 conserva la práctica con JSONPlaceholder.
 
 Los movimientos se actualizan manualmente y cada 30 segundos mientras la página está visible. Los errores de conexión conservan los últimos datos cargados y permiten reintentar. Una sesión inválida oculta los datos y vuelve al acceso. El registro usa las tasas fijas indicadas en el formulario y guarda el equivalente en centavos de USD. Las cotizaciones externas se consultan por separado.
 
