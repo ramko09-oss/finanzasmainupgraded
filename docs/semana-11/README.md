@@ -8,7 +8,7 @@ Una sola instancia de QueryClient vive en Providers.tsx. `features/catalog/api.t
 La carga usa role=status, el error role=alert y Reintentar restaura la consulta. La caché vive en memoria: no sustituye una base de datos permanente. La respuesta de página 1 y 2 se adjunta tal como la devolvió la API.
 
 ## Laboratorio: migración del estado global
-Tema, usuario actual en memoria y notificaciones residen en `store/appStore.ts`. Los consumidores usan selectores pequeños. Se migraron App, ThemeButton, NotificationBell, NotificationPanel y el hook WebSocket antes de retirar los Providers anteriores. La versión Context sigue disponible en `codex/semana-10`.
+Tema, usuario actual en memoria y notificaciones residen en `store/appStore.ts`. Los consumidores usan selectores pequeños. Se migraron App, ThemeButton, NotificationBell, NotificationPanel y el hook WebSocket antes de retirar los Providers anteriores. La versión Context sigue disponible en `semana-10-context`.
 
 `persist` y `partialize` guardan exclusivamente theme en `sidaa-app-store`; usuario y avisos no se serializan. La preferencia anterior se conserva como valor inicial. BroadcastChannel sincroniza el tema entre pestañas del mismo origen y se cierra al desmontar. Una bandera evita reenviar mensajes recibidos y crear bucles. No equivale a sincronización entre dispositivos; de eso se ocupa el WebSocket autenticado existente.
 
