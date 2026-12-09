@@ -38,7 +38,7 @@ npm --prefix sidan-frontend run lint
 Las pruebas de navegador requieren Chrome y los binarios de grabación de Playwright (`npx playwright install`). La auditoría usa una API pública real; hace falta Internet. Las pruebas negativas con errores controlados se distinguen de la producción.
 
 ## Revisar una semana histórica
-Usar otra copia del repositorio, seleccionar la rama y el commit del índice y seguir su README. Context se conserva en `codex/semana-10`: la guía 11 lo migra a Zustand. Las mediciones antes/después de semana 12 identifican sus dos commits; no deben sobrescribirse con cifras de otro entorno. Los scripts históricos pueden requerir el frontend Vite de su rama. Para la integración actual utilizar los comandos de esta página.
+Usar otra copia del repositorio, seleccionar la rama y el commit del índice y seguir su README. Context se conserva en `semana-10-context`: la guía 11 lo migra a Zustand. Las mediciones antes/después de semana 12 identifican sus dos commits; no deben sobrescribirse con cifras de otro entorno. Los scripts históricos pueden requerir el frontend Vite de su rama. Para la integración actual utilizar los comandos de esta página.
 
 ## Evidencias
 PDF: visor PDF. Reportes Lighthouse HTML: Chrome/Edge. Capturas PNG: visor de imágenes. Tomas WebM: navegador o reproductor. JSON/TXT: resultados detallados. Las tomas de prueba no sustituyen la exposición e identificación personal del equipo.

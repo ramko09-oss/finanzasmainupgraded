@@ -1,10 +1,12 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import subprocess
+import os, shutil, subprocess, tempfile
 from PIL import Image, ImageOps, ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path('C:/Users/Shun/AppData/Local/Temp/sidaa-revision-pdf-20261205');OUT.mkdir(exist_ok=True)
-poppler='C:/Users/Shun/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe'
+OUT = Path(tempfile.mkdtemp(prefix='sidaa-revision-pdf-'))
+poppler = os.environ.get('PDFTOPPM') or shutil.which('pdftoppm')
+if not poppler:
+    raise SystemExit('Instale Poppler y añada pdftoppm al PATH, o defina PDFTOPPM.')
 files=[ROOT/'docs/mejoras-prioritarias/Informe_Mejoras_Prioritarias.pdf',*[ROOT/f'docs/semana-{n:02d}/Informe_Semana_{n:02d}.pdf' for n in [9,10,11]],ROOT/'docs/semana-12/Ficha_Arquitectura_Semana_12.pdf',ROOT/'docs/semana-12/Informe_Laboratorio_Semana_12.pdf']
 def render(f):
     subprocess.run([poppler,'-r','100','-png',str(f),str(OUT/f.stem)],check=True,capture_output=True)
