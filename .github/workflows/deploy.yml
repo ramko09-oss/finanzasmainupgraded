@@ -5,9 +5,36 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
+  verify:
+    name: Validar la aplicación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependencias de la raíz
+        run: npm ci
+      - name: Instalar módulos y compilar el proyecto
+        run: npm run build
+      - name: Comprobar lint y tipos
+        run: |
+          npm --prefix sidan-frontend run lint
+          npm --prefix sidan-frontend run typecheck
+      - name: Ejecutar pruebas de regresión
+        run: npm test
+
   deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     name: Disparar Despliegue en Render
     runs-on: ubuntu-latest
     steps:

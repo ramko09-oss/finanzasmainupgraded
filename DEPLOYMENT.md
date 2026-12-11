@@ -13,6 +13,7 @@ Autenticar Git mediante Git Credential Manager o SSH; nunca versionar tokens.
 - Rama: `main`; Root Directory vacío (raíz del repositorio).
 - Build Command: `npm run build`; Start Command: `npm start`.
 - Auto-Deploy: Off; GitHub Actions es el único responsable de solicitar despliegues.
+- Los pull requests hacia `main` y los cambios publicados en esa rama ejecutan instalación, build, lint, tipos y pruebas con Node 24. El job de despliegue depende de que finalice la validación y solo se ejecuta en `main` por push o solicitud manual.
 - `.github/workflows/deploy.yml` despliega con el secreto
   `RENDER_DEPLOY_HOOK_URL`, configurado en GitHub Actions.
 - El build instala dependencias de desarrollo del frontend con `--include=dev`
